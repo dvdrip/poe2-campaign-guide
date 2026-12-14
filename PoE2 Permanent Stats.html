@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>PoE2 Permanent Stats</title>
+<meta name="claude:search" content="A tickable zone-by-zone checklist of permanent rewards in the Path of Exile 2 campaign. Players tick rewards as they collect them and watch passive point and Spirit totals. Dark layout with a tab per act.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--glow:#4a1608;--bg:#12100e;--card:#1c1916;--line:#332d26;--text:#ece4d6;--dim:#8d8375;--gold:#d6a94a;--p:#d6a94a;--s:#6fb6e0;--o:#8fc47a;--m:#c59bd8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 'Fontin SmallCaps','Alegreya SC',Georgia,serif}
+main{max-width:640px;margin:auto;padding:0 14px 60px}
+header{position:sticky;top:0;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:2}
+h1{margin:0 0 8px;font-size:24px;font-weight:700;color:var(--gold)}
+.tot{display:flex;gap:16px;color:var(--dim);font-size:15px}.tot b{color:var(--text);font-size:16px}
+nav{display:flex;gap:6px;margin-top:10px}nav button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--dim);border-radius:8px;padding:8px 0;font:inherit;cursor:pointer}
+nav button.on{border-color:var(--gold);color:var(--gold)}
+.z{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:10px;padding:10px 12px}
+.z h2{margin:0;font-size:18px;font-weight:700}.z.none{background:none;padding:6px 12px;color:var(--dim)}.z.none h2{font-weight:400;font-size:16px}
+label{display:flex;gap:10px;padding:8px 0 2px;cursor:pointer}input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+label b{display:block;color:var(--o)}label.p b{color:var(--p)}label.s b{color:var(--s)}label.m b{color:var(--m)}label span{color:var(--dim);font-size:16px}
+input:checked+div{opacity:.4;text-decoration:line-through}
+
+body{background:radial-gradient(ellipse at 50% 115%,var(--glow) 0,#120c0a 45%,#0a0807 75%) fixed #0a0807}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 20% 80%,var(--glow),transparent 35%),radial-gradient(circle at 85% 30%,var(--glow),transparent 32%);opacity:.7;animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(5%,-6%) scale(1.12)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header{background:linear-gradient(#0d0a08 75%,#0d0a08d9);border-bottom:1px solid var(--gold)}
+h1{text-align:center;letter-spacing:2px;background:linear-gradient(100deg,var(--gold) 20%,#fff 50%,var(--gold) 80%) 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.tot{justify-content:center}nav button{background:linear-gradient(#241c14,#14100c)}
+nav button.on{box-shadow:0 0 12px var(--gold),inset 0 0 8px var(--glow)}
+.z{background:linear-gradient(160deg,#241d16ee,#14100dee);border:1px solid color-mix(in srgb,var(--gold) 45%,#000);border-radius:3px;box-shadow:inset 0 0 0 3px #0c0a08,inset 0 0 0 4px #3d2f18,0 4px 14px #000a}
+.z h2{color:var(--gold)}#boss{text-align:center;color:var(--gold);font-size:15px;margin:-4px 0 6px;opacity:.85}
+body[data-act="6"]::before{animation-duration:3s}
+.z.none{background:#0f0c0ab3;border-color:#2a231a;box-shadow:none}.z.none h2{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important}#fx{display:none}}
+</style></head><body><canvas id="fx" aria-hidden="true"></canvas><main>
+<header><h1>Permanent Stats Checklist</h1><div id="boss"></div><div class="tot"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><nav></nav></header>
+<div id="list"></div></main><script>
+const ACTS=[["Act 1", [["The Riverbank", []], ["Clearfell", [["a1", "+10% cold res", "Kill Beira", "o"]]], ["Mud Burrow", []], ["The Grelwood", []], ["The Red Vale", []], ["The Grim Tangle", []], ["Cemetery of the Eternals", []], ["Mausoleum of the Praetor", []], ["Tomb of the Consort", []], ["Hunting Grounds", [["a2", "+2 passives", "Kill Crowbell", "p"]]], ["Freythorn", [["a3", "+30 Spirit", "Kill the King in the Mists", "s"]]], ["Ogham Farmlands", [["a4", "+2 passives", "Bring Una her lute", "p"]]], ["Ogham Village", []], ["The Manor Ramparts", []], ["Root Hollow", []], ["Ogham Manor", [["a5", "+20 life", "Kill Candlemass", "o"]]]]], ["Act 2", [["Vastiri Outskirts", []], ["Mawdun Quarry", []], ["Mawdun Mine", []], ["Traitor's Passage", []], ["The Halani Gates", []], ["Keth", [["b1", "+2 passives", "Kill Kabala", "p"]]], ["Mastodon Badlands", []], ["Valley of the Titans", [["b4", "+1 charm slot and a charm bonus", "Both relics on the altar", "o"]]], ["The Lost City", []], ["The Bone Pits", []], ["The Titan Grotto", []], ["Trial of the Sekhemas", []], ["Buried Shrines", []], ["Deshar", [["b2", "+2 passives", "Final Letter to Shambrin", "p"]]], ["Path of Mourning", []], ["Spires of Deshar", [["b3", "+10% lightning res", "Garukhan shrine", "o"]]], ["The Dreadnought's Wake", []], ["Dreadnought", []]]], ["Act 3", [["Sandswept Marsh", []], ["Jungle Ruins", [["c1", "+2 passives", "Kill Silverfist", "p"]]], ["Infested Barrens", []], ["Venom Crypts", [["c2", "Stun threshold, ailment threshold or mana regen", "Venom to Servi", "o"]]], ["Chimeral Wetlands", []], ["Jiquani's Machinarium", [["c4", "+10% fire res", "Kill Blackjaw", "o"]]], ["Jiquani's Sanctum", []], ["The Trial of Chaos", []], ["The Temple of Chaos", []], ["The Matlan Waterways", []], ["Azak Bog", [["c3", "+30 Spirit", "Kill Ignagduk", "s"]]], ["The Drowned City", []], ["The Molten Vault", []], ["Apex of Filth", []], ["Temple of Kopec", []], ["Utzaal", []], ["Library of Kamasa", []], ["Aggorat", [["c5", "+2 passives", "Sacrificial Heart on the altar", "p"]]], ["The Black Chambers", []]]], ["Act 4", [["Isle of Kin", [["m1", "Map piece", "Flayed Sailor", "m"]]], ["Volcanic Warrens", []], ["Kedge Bay", [["m2", "Map piece", "Dead Man's Chest", "m"]]], ["Journey's End", [["d1", "+2 passives", "Kill Omniphobia, talk to Tujen", "p"]]], ["Abandoned Prison", [["d2", "+30% life or mana flask recovery", "Goddess of Justice in the Chapel", "o"]]], ["Solitary Confinement", []], ["Whakapanu Island", [["d3", "Defence lesson", "Kill the Great White, keep the fin for Kaimana (Ngakanu, or Kingsmarch dock after Act 4)", "o"], ["m3", "Map piece", "Petrified Pirate", "m"]]], ["Singing Caverns", []], ["Shrike Island", [["m4", "Map piece", "Somewhere in the first area. Take all four to Makoru", "m"]]], ["Eye of Hinekora", [["d4", "+5% max mana", "Silent Hall, after the Halls of the Dead tests", "o"]]], ["Halls of the Dead", [["d5", "+5 Dex or +5% lightning res", "Tawhoa's test", "o"], ["d6", "+5 Int or +5% cold res", "Tasalio's test", "o"], ["d7", "+5 Str or +5% fire res", "Ngamahu's test", "o"], ["d8", "+2 passives", "Kill Yama, Trial of the Ancestors, coin to Navali, meet Hinekora", "p"]]], ["Arastas", []], ["The Excavation", []], ["Ngakanu", []], ["Heart of the Tribe", []]]], ["Act 5", [["Oriath Harbour", []], ["Slums of Theopolis", []], ["The Cisterns", [["e1", "+5% max life", "Destroy roach nests, drink Elwynian's vial", "o"]]], ["Plaza of Patrons", []], ["Grand Arena (side area)", [["e2", "+2 passives", "Kill Thrax, get the Book", "p"]]], ["Eternal Pantheon", []], ["Hallowed Tombs", []], ["Blighted Crypt (side area)", [["e3", "+40 Spirit", "Destroy the Heart of the Blight", "s"]]], ["Gardens of Cecilia", []], ["Fallen Estates", []], ["Den of Pleasure (side area)", [["e4", "+2 passives", "Kill Armando, read the book", "p"]]], ["Estate of the High Templar", []], ["The Undercroft", []], ["Cradle of the Nine", []], ["The Procession Hall", []], ["Noble Terraces", []], ["Square of the Saviour", []]]], ["Act 6", [["Corrupted Expanse", []], ["Asala's Dream", []], ["Doryani's Dream", []], ["Tavakai's Dream", []], ["Oriana's Dream", [["f1", "+2 passives", "Kill Oriana", "p"]]], ["Domain of the Beast", []], ["Nexus of Nightmare", []], ["Ziggurat Refuge", [["f2", "+2 passives", "Talk to Doryani", "p"]]]]]];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let done=new Set(JSON.parse(get('poe2done')||'[]')),cur=+(get('poe2act')??3);
+let started=false;const nav=document.querySelector('nav'),list=document.getElementById('list');
+ACTS.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=()=>{cur=i;set('poe2act',i);draw();theme();scrollTo(0,0)};nav.append(b)});
+function totals(){let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,r,h,k])=>{if(done.has(id)){if(k=='p')p+=2;if(k=='s')s+=parseInt(r.slice(1))}})));tp.textContent=p;ts.textContent=s}
+function draw(){[...nav.children].forEach((b,i)=>{b.className=i==cur?'on':'';b.textContent='Act '+(i+1)});
+list.innerHTML=ACTS[cur][1].map(([n,items])=>items.length?`<div class="z"><h2>${n}</h2>`+items.map(([id,r,h,k])=>`<label class="${k}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${r}</b><span>${h}</span></div></label>`).join('')+'</div>':`<div class="z none"><h2>${n} · no permanent stat</h2></div>`).join('');totals()}
+list.onchange=e=>{const id=e.target.dataset.id;e.target.checked?done.add(id):done.delete(id);set('poe2done',JSON.stringify([...done]));totals()};
+draw();
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+// boss, accent, glow, particle rgb, vx, vy, count, streak, flash
+const T=[
+['Count Geonor','#a9c8ee','#14263f','215,232,255',.4,.8,110,0,0],
+['Jamanra, the Abomination','#e8b866','#4a3010','226,180,110',5,.25,130,14,0],
+['Doryani, Royal Thaumaturge','#5fe0c8','#0b3a36','120,255,225',0,-.7,60,0,1],
+['Tavakai','#ff8a4a','#4a1608','255,140,55',.15,-.8,80,0,0],
+['Lumerius, the Saviour','#ffe9a0','#4a3d14','255,240,180',0,.35,70,26,0],
+['The Beast','#ff4d5e','#4a0614','255,50,70',0,-.3,55,0,0]];
+let th,parts=[],flash=0;
+const born=(x,y)=>({x,y,r:Math.random()*2+.6,s:Math.random()*.8+.4,p:Math.random()*6.3});
+function theme(){th=T[cur];const st=document.documentElement.style;st.setProperty('--gold',th[1]);st.setProperty('--glow',th[2]);
+document.body.dataset.act=cur+1;boss.textContent='Final boss: '+th[0];
+parts=Array.from({length:th[6]},()=>born(Math.random()*innerWidth,Math.random()*innerHeight))}
+theme();
+(function tick(t){const W=cv.width,H=cv.height,[,,,c,vx,vy,,streak,fl]=th;cx.clearRect(0,0,W,H);
+const beat=cur==5?1+Math.pow(Math.max(0,Math.sin(t/450)),6):1;
+for(const e of parts){e.x+=vx*e.s+Math.sin(t/900+e.p)*.35;e.y+=vy*e.s;
+if(e.x>W+30)e.x=-20;if(e.y<-30)e.y=H+20;if(e.y>H+30)e.y=-20;
+cx.fillStyle=cx.strokeStyle=`rgba(${c},${.3+e.s*.4})`;
+if(streak){cx.lineWidth=e.r*.8;cx.beginPath();cx.moveTo(e.x,e.y);cx.lineTo(e.x-(vx?streak*e.s:0),e.y-(vx?0:streak*e.s));cx.stroke()}
+else{cx.beginPath();cx.arc(e.x,e.y,e.r*beat,0,7);cx.fill()}}
+if(fl&&Math.random()<.004)flash={x:Math.random()*W,n:10,seed:Array.from({length:14},()=>Math.random()*60-30)};
+if(fl&&flash&&flash.n-->0){cx.strokeStyle=`rgba(${c},${flash.n/14})`;cx.lineWidth=1.5;cx.beginPath();let x=flash.x;cx.moveTo(x,0);flash.seed.forEach((d,i)=>cx.lineTo(x+=d,(i+1)*H/18));cx.stroke()}
+requestAnimationFrame(tick)})(0);
+</script></body></html>
