@@ -8,7 +8,7 @@ A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exi
 
 - Campaign tabs for all six acts
 - Check off permanent rewards and track passive-point and Spirit totals
-- Mark your current zone to keep it highlighted and pinned in the header
+- Click a zone row to keep it highlighted and pinned in the header
 - Toggle map-piece rewards off for alternate characters
 - Progress is saved in the browser's local storage
 - Reset a single act or the entire checklist with the reset controls

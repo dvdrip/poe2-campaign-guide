@@ -18,16 +18,17 @@ nav{display:flex;gap:6px;margin-top:7px}nav button{flex:1;background:var(--card)
 #route-info{margin-top:5px;color:var(--dim);font-size:12px}#route-info summary{cursor:pointer}#route-note{padding:5px 0;font-size:13px}
 nav button.on{border-color:var(--gold);color:var(--gold);background:#20201e}
 .reset-controls{display:flex;gap:4px}.reset-controls button{background:var(--card);border:1px solid var(--line);border-radius:5px;color:var(--dim);padding:4px 7px;font:inherit;font-size:12px;white-space:nowrap;cursor:pointer}.reset-controls button:hover{border-color:var(--gold);color:var(--gold)}
-.z{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:10px;padding:10px 12px}
-.zone-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}.z h2{margin:0;font-size:18px;font-weight:700}.z.current{border-color:var(--gold)}.z.none{background:none;padding:6px 12px;color:var(--dim)}.z.none h2{font-weight:400;font-size:16px}
-.mark-zone{flex:none;background:transparent;border:1px solid var(--line);border-radius:4px;color:var(--dim);padding:3px 7px;font:inherit;font-size:12px;cursor:pointer}.mark-zone:hover{border-color:var(--gold);color:var(--gold)}.mark-zone[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.z{background:var(--card);border:1px solid var(--line);border-radius:6px;margin-top:10px;padding:10px 12px;cursor:pointer}
+.z:hover{border-color:#514b3d}.z.current{border-color:var(--gold)}
+.zone-heading{display:flex;align-items:center}.z h2{margin:0;font-size:18px;font-weight:700}.zone-select{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.zone-select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.z.none{margin-left:18px;background:none;padding:6px 12px;color:var(--dim)}.z.none h2{font-weight:400;font-size:16px}
 #reset-dialog{width:min(360px,calc(100vw - 32px));border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);font:inherit}#reset-dialog::backdrop{background:#000a}#reset-message{margin:4px 0 16px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}.dialog-actions button{border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--text);padding:6px 12px;font:inherit;cursor:pointer}.dialog-actions button[value="reset"]{border-color:var(--gold);color:var(--gold)}
 label{display:flex;gap:10px;padding:8px 0 2px;cursor:pointer}input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
 label b{display:block;color:var(--o)}label.p b{color:var(--p)}label.s b{color:var(--s)}label.m b{color:var(--m)}label span{color:var(--dim);font-size:16px}
 input:checked+div{opacity:.4;text-decoration:line-through}
 
 .z h2{color:var(--gold)}
-.z.none{background:transparent;border-color:transparent}.z.none h2{color:var(--dim)}.z.none.current{border-color:var(--gold)}
+.z.none{background:transparent;border-color:transparent}.z.none h2{color:var(--dim)}.z.none:hover{border-color:#514b3d}.z.none.current{border-color:var(--gold)}
 @media(max-width:480px){h1{font-size:18px}#boss{font-size:12px}.header-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px}#current-zone-status{grid-column:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.alt-toggle{grid-column:2;grid-row:1}.tot{grid-column:1;gap:7px;font-size:12px}.reset-controls{grid-column:2;grid-row:2}nav button{font-size:13px}}
 </style></head><body><main>
 <header>
@@ -45,12 +46,15 @@ let started=false;const nav=document.querySelector('nav'),list=document.getEleme
 document.getElementById('alt-character').checked=altCharacter;
 ACTS.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=()=>{cur=i;set('poe2act',i);draw();theme();scrollTo(0,0)};nav.append(b)});
 function totals(){let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,r,h,k])=>{if(done.has(id)){if(k=='p')p+=2;if(k=='s')s+=parseInt(r.slice(1))}})));tp.textContent=p;ts.textContent=s}
+function updateCurrentZone(){const currentParts=current.split(':').map(Number),currentAct=currentParts[0],currentIndex=currentParts[1],currentEntry=ACTS[currentAct]&&ACTS[currentAct][1][currentIndex];
+document.getElementById('current-zone-status').textContent=currentEntry?`Current: Act ${currentAct+1} · ${currentEntry[0]}`:'Current: not set';
+list.querySelectorAll('.z[data-zone]').forEach(zone=>{const selected=zone.dataset.zone===current;zone.classList.toggle('current',selected);zone.querySelector('.zone-select').setAttribute('aria-pressed',String(selected))})}
 function draw(){[...nav.children].forEach((b,i)=>{b.className=i==cur?'on':'';b.textContent='Act '+(i+1)});
 const note=ROUTE_NOTES[cur+1]||'';const routeInfo=document.getElementById('route-info');routeInfo.hidden=!note;document.getElementById('route-note').textContent=note;
-const currentParts=current.split(':').map(Number),currentAct=currentParts[0],currentIndex=currentParts[1],currentEntry=ACTS[currentAct]&&ACTS[currentAct][1][currentIndex];
-document.getElementById('current-zone-status').textContent=currentEntry?`Current: Act ${currentAct+1} · ${currentEntry[0]}`:'Current: not set';
-list.innerHTML=ACTS[cur][1].map(([n,items],i)=>{const key=`${cur}:${i}`,selected=current===key,visibleItems=altCharacter?items.filter(([,r,h,k])=>k!=='m'):items,empty=visibleItems.length===0;return `<div class="z${selected?' current':''}${empty?' none':''}"><div class="zone-heading"><h2>${empty?n+' · no permanent stat':n}</h2><button class="mark-zone" type="button" data-zone="${key}" aria-label="Mark ${n} as current zone" aria-pressed="${selected}">${selected?'Current':'Mark here'}</button></div>`+visibleItems.map(([id,r,h,k])=>`<label class="${k}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${r}</b><span>${h}</span></div></label>`).join('')+'</div>'}).join('');totals()}
-list.onclick=e=>{const button=e.target.closest('.mark-zone');if(!button)return;current=button.dataset.zone;set('poe2current',current);draw()};
+list.innerHTML=ACTS[cur][1].map(([n,items],i)=>{
+const key=`${cur}:${i}`,selected=current===key,visibleItems=altCharacter?items.filter(([,r,h,k])=>k!=='m'):items,empty=visibleItems.length===0;
+return `<div class="z${selected?' current':''}${empty?' none':''}" data-zone="${key}"><div class="zone-heading"><h2><button class="zone-select" type="button" aria-pressed="${selected}">${empty?n+' · no permanent stat':n}</button></h2></div>`+visibleItems.map(([id,r,h,k])=>`<label class="${k}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${r}</b><span>${h}</span></div></label>`).join('')+'</div>'}).join('');updateCurrentZone();totals()}
+list.onclick=e=>{const zone=e.target.closest('.z[data-zone]');if(!zone)return;current=zone.dataset.zone;set('poe2current',current);updateCurrentZone()};
 document.getElementById('alt-character').onchange=e=>{altCharacter=e.target.checked;set('poe2altmode',String(altCharacter));draw()};
 list.onchange=e=>{const id=e.target.dataset.id;e.target.checked?done.add(id):done.delete(id);set('poe2done',JSON.stringify([...done]));totals()};
 function confirmReset(message){const dialog=document.getElementById('reset-dialog');document.getElementById('reset-message').textContent=message;return new Promise(resolve=>{dialog.addEventListener('close',()=>resolve(dialog.returnValue==='reset'),{once:true});dialog.showModal()})}
