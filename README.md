@@ -8,6 +8,8 @@ A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exi
 
 - Campaign tabs for all six acts
 - Check off permanent rewards and track passive-point and Spirit totals
+- Mark your current zone to keep it highlighted and pinned in the header
+- Toggle map-piece rewards off for alternate characters
 - Progress is saved in the browser's local storage
 - Reset a single act or the entire checklist with the reset controls
 - Act 2 and Act 3 route notes reflect current area connections
@@ -18,7 +20,7 @@ Open [`index.html`](index.html) in a modern browser. No build step or dependenci
 
 ## Publishing
 
-GitHub Pages is configured to deploy the repository root from the `feature/reset-checklists` branch. Push changes to that branch to publish an update.
+GitHub Pages is configured to deploy the repository root from the `master` branch. Push changes to that branch to publish an update.
 
 ## Route references
 
