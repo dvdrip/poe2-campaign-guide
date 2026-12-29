@@ -45,7 +45,7 @@ const ENDGAME = {
       ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
       ['h7', 'Kill Tangmazu', 'Put the Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
       ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
-      ['g31', 'Bookmark three or four cities', 'Then you have one ready when a Grand Mirror shows up.'],
+      ['g31', 'Bookmark three or four cities', 'Pick them before a Grand Mirror shows up.'],
       ['g26', 'Find the three Citadels', 'Travel in a straight line and finish every tower you pass. Towers reveal the beams that mark Citadels. One fragment from each opens another Arbiter of Ash.'],
       ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. <button type="button" data-open="mechanics">See the setup</button>', 1]
     ]]
@@ -59,7 +59,7 @@ const ENDGAME = {
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
   masters: [
-    ['Hilda', 'First', 'Use her from your first map. She makes more map bosses Powerful, and those drop higher waystones.', [
+    ['Hilda', 'First', 'Use her for your first maps. She makes more map bosses Powerful, and those drop higher waystones.', [
       ['Where', 'Her campsite, just south-west of where you start.'],
       ['Use her', 'Going up tiers, then your Delirium, Abyss and Irradiated maps.']
     ], [
@@ -82,7 +82,7 @@ const ENDGAME = {
       ['Hidden Patterns', '10% chance to open nearby maps when you finish one.'],
       ['Head of the Snake', '25% chance of an extra unique from pinnacle bosses, but no revives in those fights.']
     ], [
-      ['g16', 'Cleanse your first Corrupted Nexus', 'Your first point goes into Stitch the Flesh, for the extra revive.', 1],
+      ['g16', 'Cleanse your first Corrupted Nexus', 'Go out of your way for this one. Your first point goes into Stitch the Flesh, for the extra revive.', 1],
       ['n4', 'Cleanse two more', 'Three in total.'],
       ['n5', 'Kill the Immured Fury', 'It has a minimap icon now. That finishes his board.']
     ]],
@@ -90,7 +90,7 @@ const ENDGAME = {
       ['Where', 'The Sealed Vault, near where you start.'],
       ['Use him', 'Cities in the fog, once his board is done.']
     ], [
-      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. In cities, that makes up for most of what a fourth tablet costs you. Needs the Arbiter of Divinity dead.'],
+      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. With four tablets in a city, all of them are 25% weaker, and on average this gives you most of that back. Needs the Arbiter of Divinity dead.'],
       ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
       ['Trove Seekers', 'double the rare chests, and strongboxes are unique more often.'],
       ['Keen Appraisal', '50% more Exceptional Items.'],
@@ -112,10 +112,10 @@ const ENDGAME = {
         ['w3', 'Do his mission in each new town', 'Ardura Caravan, Ziggurat Encampment, Kingsmarch, then The Hideaway. Open the treasury each time before you leave.']
       ]],
       ['Build the army', 'First maps', 'Never take an even fight. Check who is winning on the <a href="https://exilesbase.com/poe2/castles" target="_blank" rel="noopener">live castle map</a> before you pick a side.', [
-        ['g7', 'Claim the Last Bastion and pick a faction', 'Pick whoever holds the most castles today. All three armies are similar. What differs is the item rarity bonus, which grows with every castle they hold.', 1],
+        ['g7', 'Claim the Last Bastion and pick a faction', 'Pick whoever holds the most castles today. The armies are similar, but the item rarity bonus grows with every castle they hold.', 1],
         ['w4', 'Build for better troops, not faster hiring', 'The cheap route for each faction is in the table below.', 1],
         ['w5', 'Empty the bastion every visit', 'About 10,000 gold per 1,000 power. Outposts on the Atlas charge 25,000 and never restock.'],
-        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more power and Elites 100% more, for one slot each. You will run out of slots.']
+        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more power and Elites 100% more, for one slot each. Slots are limited.']
       ]],
       ['The Sovereign of Silas', 'Once your build is steady', 'Take three castles, then kill the boss. Do this once, whatever you farm.', [
         ['g17', 'Take the three Warlord castles', 'Rathmire, Lazarin and Morukoa, any order. In each one: kill the Warlord, open the vault, free the Commander, take the Signet.', 1],
@@ -143,7 +143,7 @@ const ENDGAME = {
       'Four melee in front, four ranged behind. If a unit shows a minus sign, move it.',
       'Kill the archers yourself. Then stand between the enemy and your troops.',
       'If a battle goes badly, leave or use the retry button. You get every troop back.',
-      'Stack a lot of three troop types instead of a few of ten.',
+      'Use three troop types in large numbers, not ten types with a few of each.',
       'Troops that block ranged attacks take 75% less from arrows. Those go in front.',
       'If you are low on supplies, look for War Supplies maps around the three castles. Item rarity on the waystone and tablets makes the chests bigger, rarity on your gear does not seem to.',
       'Regular battlegrounds scale to your army. Drop to a T1 waystone when they get too hard.'
@@ -187,10 +187,10 @@ const ENDGAME = {
       ['Pays', 'Raw currency, runes and logbooks you can sell.'],
       ['Points', 'The quest logbooks, then 6 for every Aberration kill.'],
       ['Later', 'Grand Expeditions need T6 or higher, pay a lot and are some of the hardest maps in the game.'],
-      ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build lives on leech, do not let it spread.'],
+      ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build relies on leech, do not let it spread.'],
       ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
     ]],
-    ['h6', 'The Bodach dead', 'Ritual', 'For one specific unique', 'Ritual only pays well if you commit to it. If your build cannot start without one specific unique, do this before Delirium.', [
+    ['h6', 'The Bodach dead', 'Ritual', 'For one specific unique', 'Ritual pays badly if you only run it now and then. If your build cannot start without one specific unique, do this before Delirium.', [
       ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
       ['Pays', 'Uniques and omens only.'],
       ['Points', 'Maps around Caer Tarth, then 3 for every Bodach kill.'],
@@ -213,7 +213,7 @@ const ENDGAME = {
     ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
     ['Tablets', 'Look for the additional random modifier on both Abyss tablets and the Irradiated one. One Irradiated is enough: a second does not irradiate the map again.'],
     ['Exiles', 'Let rogue exiles die on an Abyss. They can turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
-    ['If you die', 'Doryani instead of Jado, with a third Abyss tablet in place of the Irradiated one. Stitch the Flesh gives you another revive.'],
+    ['If you keep dying', 'Doryani instead of Jado, with a third Abyss tablet in place of the Irradiated one. Stitch the Flesh gives you another revive.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
   ]],
 
