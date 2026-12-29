@@ -1,6 +1,6 @@
-# PoE 2 Campaign Checklist
+# PoE 2 Campaign and Endgame Guide
 
-A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exile 2 campaign.
+A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exile 2 campaign, plus an endgame guide for patch 1.0.
 
 **Use it:** [Open the live checklist](https://dvdrip.github.io/poe2-campaign-guide/)
 
@@ -13,6 +13,15 @@ A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exi
 - Progress is saved in the browser's local storage
 - Reset a single act or the entire checklist with the reset controls
 - Act 2 and Act 3 route notes reflect current area connections
+- Endgame tab:
+  - **Route**: tickable steps from the first map to the Arbiter of Divinity
+  - **Conquerors**: the Conquerors of Wraeclast league, from Varric to Sevira and the castle war
+  - **Mechanics**: which mechanic to do first, which next, and what each one is good for
+  - **Tips**: waystones, tablets, money, survival and outdated advice
+
+## Editing the endgame guide
+
+All endgame text is in [`endgame.js`](endgame.js). It was written for patch 1.0.1 (29 December 2026), so check it after each major patch. Do not rename step ids: they are how saved ticks are matched.
 
 ## Run locally
 
