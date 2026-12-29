@@ -26,7 +26,7 @@ Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who 
 
 - Click a zone to mark where you are. It stays in the header.
 - Playing an alt? "Alt: skip map pieces" hides the rewards you don't need again.
-- Some steps are on two pages. Ticking one ticks both.
+- Every step has one checkbox. Other pages that mention it link to it.
 - Your ticks are saved in your browser only. Clearing site data deletes them, and they don't follow you to another device.
 
 ## Changing the guide
