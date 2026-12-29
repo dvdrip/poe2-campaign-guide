@@ -13,14 +13,14 @@ const ENDGAME = {
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'The Fortress rises out of the ground. That is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points, ordinary maps give none. There are far more points than you need, so skip the nasty ones.'],
-      ['g6', 'Take waystone nodes, then essences and shrines', 'Pathkeepers and Atop the World once you run T6. Essences craft your first real gear, shrines carry a weak build. Pick up Eons of Domination on the way for Overseer tablets.'],
+      ['g6', 'Atlas: waystone nodes, then essences and shrines', 'Pathkeepers and Atop the World once you run T6. Essences craft your first real gear, shrines carry a weak build. Pick up Eons of Domination and Eons of Contamination on the way, or Overseer and Irradiated tablets never drop.'],
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
       ['g8', 'Visit the Burning Monolith', 'Gives you the quest for both Gateways.'],
       ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the first Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
       ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the second one. The third is already in the door.'],
-      ['g11', 'Take Mutating Monsters and Adaptive Biology', 'They unlock after a Gateway, so keep two points spare. Tougher rares, better loot.'],
+      ['g11', 'Atlas: Mutating Monsters and Adaptive Biology', 'They unlock after a Gateway, so keep two points spare. Tougher rares, better loot.'],
       ['g12', 'Get chaos res to 40-50%', 'Higher if you are on energy shield.'],
       ['g13', 'Third Ascendancy: Trial of the Sekhemas', 'Level 60+ Djinn Barya, three floors. Easier than the ten-round Trial of Chaos for most builds.', 1],
       ['g14', 'Kill the Arbiter of Ash', 'The quest version has unlimited retries.', 1]
@@ -39,7 +39,8 @@ const ENDGAME = {
       ['g23', 'Kill Sevira', 'Put the three Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Now you farm', 'T15+', 'The story is done and the game opens up. Finish the Masters too, Jado last.', [
-      ['g24', 'Fill the core Atlas tree', '75 points and you get every node. If you are short, run more Fortress maps with an icon.'],
+      ['g24', 'Atlas: finish the core tree', '75 points and you get every node. If you are short, run more Fortress maps with an icon.'],
+      ['g28', 'Atlas: fill the trees you farm', 'Each league mechanic has its own tree and points. Only do the ones you run and leave the rest empty. League Mechanics says where the points come from.'],
       ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.']
     ]]
   ],
@@ -152,7 +153,8 @@ const ENDGAME = {
     ['One specific unique', 'Ritual'],
     ['An amulet anoint', 'Delirium'],
     ['Experience', 'Breach'],
-    ['A cheap T15 farm', 'Vaal Temple, for Atziri']
+    ['A cheap T15 farm', 'Vaal Temple, for Atziri'],
+    ['A big T15 farm', 'Abyss in Delirium fog']
   ],
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
@@ -160,23 +162,27 @@ const ENDGAME = {
     ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First farm', 'Never a wrong pick: lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
+      ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first.'],
       ['Faction', 'Ulaman for currency coffers. Amanamu for the expensive omens: pull the rares out of the smoke before you kill them.'],
       ['Setup', 'Jado and three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'Second farm', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Go here first if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
+      ['Points', 'Stronghold maps, then 3 for every Xesht kill after the first.'],
       ['Setup', 'Breach tablets with increased hiveblood, any six-modifier map.'],
       ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
     ]],
     ['h7', 'Tangmazu dead', 'Delirium', 'Third farm, T11 or higher', 'You want it for your anoint and for jewels: add an Emotion modifier to a decent one and it lasts you a long time. Wait until your clear is fast.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
+      ['Points', 'One per questline map, then 2 for every Tangmazu kill. The tree takes 31.'],
       ['Setup', 'Three Delirium tablets and a six-modifier map. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
     ['h3', 'The Aberration dead', 'Expedition', 'After the Fortress', 'Steady raw currency, but a big time sink, and nothing in it fixes your gear on day one. It works without tablets, so it is still fine on a poor character.', [
       ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
       ['Pays', 'Raw currency, runes and logbooks you can sell.'],
+      ['Points', 'The quest logbooks, then 6 for every Aberration kill.'],
       ['Later', 'Grand Expeditions need T6 or higher, pay a lot and are some of the hardest maps in the game.'],
       ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build lives on leech, do not let it spread.'],
       ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
@@ -184,6 +190,7 @@ const ENDGAME = {
     ['h6', 'The Bodach dead', 'Ritual', 'Later, unless you need a unique', 'Casual Ritual is weak, committed Ritual is great. If your build cannot start without one specific unique, do this right after Abyss.', [
       ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
       ['Pays', 'Uniques and omens only.'],
+      ['Points', 'Maps around Caer Tarth, then 3 for every Bodach kill.'],
       ['Setup', 'Keep 1,000 to 1,500 Tribute after your last reroll, so you can defer something expensive. It comes back cheaper.'],
       ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
     ]],
@@ -191,9 +198,19 @@ const ENDGAME = {
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
       ['Setup', 'Jado and T15 maps. The temple must be area level 75 or higher when the Architect dies. Take the Royal Access Chamber, then connect it to Atziri on the next run.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
+      ['Points', 'Maps around Lira Vaal. The tree takes 36.'],
       ['Mistake', 'Chasing the permanent buffs. You lose them when you die.']
     ]]
   ],
+
+  // Two mechanics run together: [name, when, why, [[label, text]]]. No checkbox.
+  combo: ['Abyss in Delirium fog', 'T15, both trees full', 'The endgame for anyone who only runs these two. A 200% map costs 1 to 2 Divines to set up and one death loses most of it, so wait until rares on normal maps die in a hit or two.', [
+    ['Every map', 'One Delirium, one Abyss and one Irradiated tablet. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
+    ['Mirror', 'Kill both bosses, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
+    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado. The fourth slot needs History of the Precursors. Get the additional random modifier on the last three.'],
+    ['Tablets', 'One Irradiated is enough. A second does not irradiate the map again. It only adds item quantity, strongboxes and another random mechanic. On Hilda, a duplicate also costs you 8% tablet effect.'],
+    ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
+  ]],
 
   // [group, [tips]]
   tips: [
@@ -233,6 +250,7 @@ const ENDGAME = {
     ['cArn_: how to stop dying', 'https://www.youtube.com/watch?v=rtsk5lHnR30'],
     ['Fubgun: Atlas and tree guide', 'https://www.youtube.com/watch?v=bWgTECplAQQ'],
     ['Exiles Base: 17 farms compared', 'https://exilesbase.com/blog/poe2-farming-strategies-1-0'],
+    ['Exiles Base: 200% Delirium with Abyss (Godrique)', 'https://exilesbase.com/blog/poe2-delirium-farm-1-0'],
     ['Exiles Base: every passive point', 'https://exilesbase.com/blog/poe2-all-passive-points'],
     ['Exiles Base: army and castles', 'https://exilesbase.com/blog/poe2-conquerors-army-and-castles'],
     ['AllThingsHow: Sevira', 'https://allthings.how/path-of-exile-2-sevira/'],
@@ -240,6 +258,8 @@ const ENDGAME = {
     ['Domistae: endgame guide', 'https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html'],
     ['Maxroll: Atlas tips (Zizaran)', 'https://maxroll.gg/poe2/getting-started/atlas-tips-and-tricks'],
     ['Maxroll: Abyss chest farming (BawLoch)', 'https://maxroll.gg/poe2/currency/abyssal-chest-farming'],
+    ['Maxroll: Abyss in 200% Delirium (BawLoch)', 'https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy'],
+    ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
     ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
     ['Maxroll: tablet farming (BawLoch)', 'https://maxroll.gg/poe2/currency/tablet-farming-strategy'],
     ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
