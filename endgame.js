@@ -154,7 +154,7 @@ const ENDGAME = {
     ['An amulet anoint', 'Delirium'],
     ['Experience', 'Breach'],
     ['A cheap T15 farm', 'Vaal Temple, for Atziri'],
-    ['A big T15 farm', 'Abyss in Delirium fog']
+    ['A big T15 farm', '<a href="#combo">Abyss in Delirium fog</a>']
   ],
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
@@ -176,7 +176,7 @@ const ENDGAME = {
     ['h7', 'Tangmazu dead', 'Delirium', 'Third farm, T11 or higher', 'You want it for your anoint and for jewels: add an Emotion modifier to a decent one and it lasts you a long time. Wait until your clear is fast.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
-      ['Points', 'One per questline map, then 2 for every Tangmazu kill. The tree takes 31.'],
+      ['Points', 'One per questline map, then more for every Tangmazu kill. The tree takes 31.'],
       ['Setup', 'Three Delirium tablets and a six-modifier map. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
     ['h3', 'The Aberration dead', 'Expedition', 'After the Fortress', 'Steady raw currency, but a big time sink, and nothing in it fixes your gear on day one. It works without tablets, so it is still fine on a poor character.', [
@@ -198,7 +198,7 @@ const ENDGAME = {
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
       ['Setup', 'Jado and T15 maps. The temple must be area level 75 or higher when the Architect dies. Take the Royal Access Chamber, then connect it to Atziri on the next run.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
-      ['Points', 'Maps around Lira Vaal. The tree takes 36.'],
+      ['Points', 'Maps around Lira Vaal, then 3 for every Atziri kill. The tree takes 36.'],
       ['Mistake', 'Chasing the permanent buffs. You lose them when you die.']
     ]]
   ],
@@ -206,8 +206,8 @@ const ENDGAME = {
   // Two mechanics run together: [name, when, why, [[label, text]]]. No checkbox.
   combo: ['Abyss in Delirium fog', 'T15, both trees full', 'The endgame for anyone who only runs these two. A 200% map costs 1 to 2 Divines to set up and one death loses most of it, so wait until rares on normal maps die in a hit or two.', [
     ['Every map', 'One Delirium, one Abyss and one Irradiated tablet. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
-    ['Mirror', 'Kill both bosses, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
-    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado. The fourth slot needs History of the Precursors. Get the additional random modifier on the last three.'],
+    ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
+    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado. The fourth slot needs History of the Precursors. Both Abyss tablets and the Irradiated one want the additional random modifier.'],
     ['Tablets', 'One Irradiated is enough. A second does not irradiate the map again. It only adds item quantity, strongboxes and another random mechanic. On Hilda, a duplicate also costs you 8% tablet effect.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
   ]],
