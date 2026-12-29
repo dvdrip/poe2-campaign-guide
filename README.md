@@ -4,18 +4,18 @@ A campaign and endgame checklist for Path of Exile 2: every permanent reward in 
 
 ### [Open the guide](https://dvdrip.github.io/waystone/)
 
-![League Mechanics page, with a table of what to farm for what you are missing](docs/league-mechanics.png)
+![League Mechanics page, with the Abyss in Delirium fog setup](docs/league-mechanics.png)
 
-Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who already know the game. No install, no account.
+Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who already know the game. The endgame is built around one farm: Abyss and Delirium with one Irradiated tablet. No install, no account.
 
 ## What's in it
 
 | Page | What it covers |
 |---|---|
 | Campaign | Every zone in all six acts, with the passives, Spirit, resistances and life you can miss |
-| Endgame Route | The whole path in order: T1 maps, the Arbiter of Ash, T15, the Arbiter of Divinity and Sevira |
+| Endgame Route | The whole path in order: T1 maps, the Arbiter of Ash, T15, the Arbiter of Divinity, Sevira and your first 200% city |
 | Masters | Hilda, Doryani and Jado: who to use when, their quests and the options worth taking |
-| League Mechanics | Which mechanic first, which next, and what each one pays |
+| League Mechanics | The Abyss in Delirium fog setup, both trees, and what to run when you are short on something |
 | Conquerors | The 1.0 league, from Varric to Sevira and the castle war |
 | Tips | Waystones, tablets, money, and old advice that 1.0 made wrong |
 
