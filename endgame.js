@@ -1,7 +1,8 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
-// g3, g7, g16, g17 and g23 are also mentioned on Masters or Conquerors. The checkbox is only on the Endgame Route, the others link to it.
-// g2, g25 and g27 were used in an earlier version. Do not use them again.
+// g3, g7, g16, g17, g23, h4 and h7 are also mentioned on Masters, Conquerors or League Mechanics. The checkbox is only on the Endgame Route, the others link to it.
+// g2, g18, g25 and g27 were used in an earlier version. Do not use them again.
+// Written for one farm: Abyss and Delirium with one Irradiated tablet. Other mechanics only matter when something is missing.
 // Written for players who know the game: order, thresholds, what pays and what 1.0 changed. No basics.
 const ENDGAME = {
   updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 29 December 2026',
@@ -17,6 +18,7 @@ const ENDGAME = {
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
+      ['g29', 'Start Abyss at the Well of Souls', 'East. Follow the cracks: every map on them has an Abyss, and they fill its tree. The bones and omens craft your set while you climb.', 1],
       ['g8', 'Visit the Burning Monolith', 'Gives you the quest for both Gateways.'],
       ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the first Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
       ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the second one. The third is already in the door.'],
@@ -29,7 +31,7 @@ const ENDGAME = {
       ['g15', 'Get chaos res close to 75%', '', 1],
       ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
       ['g17', 'Take the three Warlord castles', 'Fight the battles on the way on T1 waystones: 750 supplies each instead of about 3,500 on T15.'],
-      ['g18', 'Commit to one league mechanic', 'One, not four. The League Mechanics page says which. Fill its tree before you start another.', 1]
+      ['g30', 'Start Delirium at the Withered Willow', 'South-west. Push a fog bank to 100%, then clear the seven-wave Simulacrum for the Raven\'s Reflection. Wait until your clear is fast.', 1]
     ]],
     ['Finish the story', 'T15', 'The Halls are one death and out. Bring a waystone with as few modifiers as you can.', [
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
@@ -40,26 +42,30 @@ const ENDGAME = {
     ]],
     ['Now you farm', 'T15+', 'The story is done and the game opens up. Finish the Masters too, Jado last.', [
       ['g24', 'Atlas: finish the core tree', '75 points and you get every node. If you are short, run more Fortress maps with an icon.'],
-      ['g28', 'Atlas: fill the trees you farm', 'Each league mechanic has its own tree and points. Only do the ones you run and leave the rest empty. League Mechanics says where the points come from.'],
-      ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.']
+      ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
+      ['h7', 'Kill Tangmazu', 'Put the Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
+      ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
+      ['g31', 'Bookmark three or four cities', 'You want to pick one when a Grand Mirror shows up, not go looking.'],
+      ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.'],
+      ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. The setup is on League Mechanics.', 1]
     ]]
   ],
 
   mastersIntro: [
     'Only one Master works at a time. Swapping is free, so change before every map if you like.',
     'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
-    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Once Jado is done, he is the one to farm with.'
+    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Hilda for your three-tablet maps and Jado for cities.'
   ],
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
   masters: [
     ['Hilda', 'First', 'The climbing Master. More Powerful bosses means more high waystones, so she is on from your first maps.', [
       ['Where', 'Her campsite, just south-west of where you start.'],
-      ['Use her', 'Going up tiers, farming rares, stacking tablets.']
+      ['Use her', 'Going up tiers, then your Delirium, Abyss and Irradiated maps.']
     ], [
       ['Mighty Prey', '25% chance for map bosses to become Powerful. Take this first.'],
       ['Breeding Season', '15% more rare monsters, with more modifiers on them.'],
-      ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map.'],
+      ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map, so 24% with your three.'],
       ['Gutting and Skinning', '5% chance of an extra unique from pinnacle bosses.']
     ], [
       ['g3', 'First Great Beast', 'Do this right after your first map.', 1],
@@ -82,9 +88,9 @@ const ENDGAME = {
     ]],
     ['Jado', 'Last', 'The loot Master. Great board, nasty quest: die once in any of his four maps and the map is gone.', [
       ['Where', 'The Sealed Vault, near where you start.'],
-      ['Use him', 'Most farms, once his board is done. Swap to Hilda or Doryani when you need what they do.']
+      ['Use him', 'Cities in the fog, once his board is done.']
     ], [
-      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. Why most farms run him. Needs the Arbiter of Divinity dead.'],
+      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. That wins back most of what a fourth tablet costs you in cities. Needs the Arbiter of Divinity dead.'],
       ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
       ['Trove Seekers', 'double the rare chests, and strongboxes are unique more often.'],
       ['Keen Appraisal', '50% more Exceptional Items.'],
@@ -147,39 +153,36 @@ const ENDGAME = {
   // [what you are missing, go here]
   picker: [
     ['Resists, rings, amulets', 'Breach'],
-    ['Gear to craft with, or currency', 'Abyss'],
     ['Runes and raw currency', 'Expedition'],
-    ['Waystones', 'Powerful bosses + Hilda'],
     ['One specific unique', 'Ritual'],
-    ['An amulet anoint', 'Delirium'],
-    ['Experience', 'Breach'],
     ['A cheap T15 farm', 'Vaal Temple, for Atziri'],
-    ['A big T15 farm', '<a href="#combo">Abyss in Delirium fog</a>']
+    ['Waystones', 'Powerful bosses + Hilda']
   ],
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
   mechanics: [
-    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First farm', 'Never a wrong pick: lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
+    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First tree, from T6', 'Lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
-      ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first.'],
-      ['Faction', 'Ulaman for currency coffers. Amanamu for the expensive omens: pull the rares out of the smoke before you kill them.'],
-      ['Setup', 'Jado and three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer.']
+      ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
+      ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: effectiveness for each closed pit.'],
+      ['Setup', 'Before the fog: Jado and three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer.']
     ]],
-    ['h5', 'Xesht dead', 'Breach', 'Second farm', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Go here first if your resists are a mess.', [
+    ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Points', 'Stronghold maps, then 3 for every Xesht kill after the first.'],
       ['Setup', 'Breach tablets with increased hiveblood, any six-modifier map.'],
       ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
     ]],
-    ['h7', 'Tangmazu dead', 'Delirium', 'Third farm, T11 or higher', 'You want it for your anoint and for jewels: add an Emotion modifier to a decent one and it lasts you a long time. Wait until your clear is fast.', [
+    ['h7', 'Tangmazu dead', 'Delirium', 'Second tree, T11 or higher', 'You want it for your anoint and for jewels: add an Emotion modifier to a decent one and it lasts you a long time. Wait until your clear is fast.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
       ['Points', 'One per questline map, then more for every Tangmazu kill. The tree takes 31.'],
-      ['Setup', 'Three Delirium tablets and a six-modifier map. Hit the rewards on your way to the boss, end the fog after it dies.']
+      ['Tree', 'Recurring Nightmares: take the four extra maps in the fog. Most small passives give 5% more Grand Mirror chance.'],
+      ['Setup', 'One Delirium tablet, next to the Abyss and the Irradiated one. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
-    ['h3', 'The Aberration dead', 'Expedition', 'After the Fortress', 'Steady raw currency, but a big time sink, and nothing in it fixes your gear on day one. It works without tablets, so it is still fine on a poor character.', [
+    ['h3', 'The Aberration dead', 'Expedition', 'For runes and currency', 'Steady raw currency, but a big time sink, and nothing in it fixes your gear on day one. It works without tablets, so it is still fine on a poor character.', [
       ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
       ['Pays', 'Raw currency, runes and logbooks you can sell.'],
       ['Points', 'The quest logbooks, then 6 for every Aberration kill.'],
@@ -187,14 +190,14 @@ const ENDGAME = {
       ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build lives on leech, do not let it spread.'],
       ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
     ]],
-    ['h6', 'The Bodach dead', 'Ritual', 'Later, unless you need a unique', 'Casual Ritual is weak, committed Ritual is great. If your build cannot start without one specific unique, do this right after Abyss.', [
+    ['h6', 'The Bodach dead', 'Ritual', 'For one specific unique', 'Casual Ritual is weak, committed Ritual is great. If your build cannot start without one specific unique, do this before Delirium.', [
       ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
       ['Pays', 'Uniques and omens only.'],
       ['Points', 'Maps around Caer Tarth, then 3 for every Bodach kill.'],
       ['Setup', 'Keep 1,000 to 1,500 Tribute after your last reroll, so you can defer something expensive. It comes back cheaper.'],
       ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
     ]],
-    ['h8', 'Atziri dead', 'Vaal Temple', 'T15, when you want a cheap farm', 'Nothing here is urgent, so leave it until your gear is done. After that, quick Atziri runs cost almost nothing and pay well. Skip the giant layouts, they eat days.', [
+    ['h8', 'Atziri dead', 'Vaal Temple', 'For a cheap T15 farm', 'Quick Atziri runs cost almost nothing and pay well. Skip the giant layouts, they eat days.', [
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
       ['Setup', 'Jado and T15 maps. The temple must be area level 75 or higher when the Architect dies. Take the Royal Access Chamber, then connect it to Atziri on the next run.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
@@ -203,12 +206,14 @@ const ENDGAME = {
     ]]
   ],
 
-  // Two mechanics run together: [name, when, why, [[label, text]]]. No checkbox.
-  combo: ['Abyss in Delirium fog', 'T15, both trees full', 'The endgame for anyone who only runs these two. A 200% map costs 1 to 2 Divines to set up and one death loses most of it, so wait until rares on normal maps die in a hit or two.', [
-    ['Every map', 'One Delirium, one Abyss and one Irradiated tablet. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
+  // The farm this guide is built for: [name, when, why, [[label, text]]]. No checkbox.
+  combo: ['Your farm: Abyss in Delirium fog', 'T15, both trees full', 'A 200% map costs 1 to 2 Divines to set up and one death loses most of it. Time a normal Abyss map first: three to five minutes, with rares dying in a hit or two, means you are ready.', [
+    ['Every map', 'One Delirium, one Abyss and one Irradiated tablet, with Hilda. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
     ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
-    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado. The fourth slot needs History of the Precursors. Both Abyss tablets and the Irradiated one want the additional random modifier.'],
-    ['Tablets', 'One Irradiated is enough. A second does not irradiate the map again. It only adds item quantity, strongboxes and another random mechanic. On Hilda, a duplicate also costs you 8% tablet effect.'],
+    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
+    ['Tablets', 'Look for the additional random modifier on both Abyss tablets and the Irradiated one. One Irradiated is enough: a second does not irradiate the map again.'],
+    ['Exiles', 'Let rogue exiles die on an Abyss. They turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
+    ['Dying?', 'Doryani instead of Jado, with a third Abyss tablet in place of the Irradiated one. Stitch the Flesh gives you another revive.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
   ]],
 
@@ -230,8 +235,7 @@ const ENDGAME = {
     ]],
     ['Money', [
       'Sell stackables the same day: essences, catalysts, omens, spare waystones, Emotions.',
-      'Filter will not load? 1.0.0c renamed some items and broke old ones. Get the current version.',
-      'Tablet farming is cheap and steady: Jado, the Mountain Mastery tablet option, three Irradiated tablets, mountain maps.'
+      'Filter will not load? 1.0.0c renamed some items and broke old ones. Get the current version.'
     ]],
     ['One death and it is gone', [
       'Patriarch Halls, Matriarch Halls, Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion.'
@@ -261,7 +265,7 @@ const ENDGAME = {
     ['Maxroll: Abyss in 200% Delirium (BawLoch)', 'https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy'],
     ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
     ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
-    ['Maxroll: tablet farming (BawLoch)', 'https://maxroll.gg/poe2/currency/tablet-farming-strategy'],
+    ['Exiles Base: Abyss farm (Redviles, Fubgun)', 'https://exilesbase.com/blog/poe2-abyss-farm-1-0'],
     ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
     ['Maxroll: Ritual (aer0)', 'https://maxroll.gg/poe2/resources/ritual'],
     ['Maxroll: Trials of Ascendancy', 'https://maxroll.gg/poe2/getting-started/trials-of-ascendancy']
