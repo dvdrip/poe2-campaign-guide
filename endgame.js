@@ -1,11 +1,12 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
-// The same id in two tabs is on purpose (g7, g17, g21, g23): one tick counts in both.
+// The same id on two pages is on purpose (g3, g7, g16, g17, g21, g23): one tick counts on both.
+// g25 and g27 were used in an earlier version. Do not use them again.
 const ENDGAME = {
   updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 29 December 2026',
 
   // [phase title, when, intro, [[id, what to do, how / why, important?]]]
-  route: [
+  maps: [
     ['First maps', 'T1 to T5', 'Kill the map boss and leave. Full clearing pays badly until the Atlas tree is going.', [
       ['g1', 'Cap fire, cold and lightning res at 75%', 'You leave Act 6 with a -60% penalty. Run plain waystones until this is fixed.', 1],
       ['g2', 'Talk to Doryani in the Ziggurat Refuge', 'He gives you your first waystone. He also sells more, and restocks every time you level.'],
@@ -13,7 +14,7 @@ const ENDGAME = {
       ['g4', 'Complete your first Precursor Tower', 'The Fortress rises out of the ground. That is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points. Ordinary maps give none.'],
       ['g6', 'Take the three Eons nodes first', 'Eons of Domination, Contamination and Escalation. More waystones, and the good tablets start dropping.'],
-      ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details in the Conquerors tab.']
+      ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
       ['g8', 'Visit the Burning Monolith', 'Gives you the quest for both Gateways.'],
@@ -28,8 +29,11 @@ const ENDGAME = {
       ['g15', 'Get chaos res close to 75%', 'T11 and up is where people start dying to things they never saw.', 1],
       ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
       ['g17', 'Take the three Warlord castles', 'Fight the battles on the way on T1 waystones: 750 supplies each instead of about 3,500 on T15.'],
-      ['g18', 'Commit to one league mechanic', 'One, not four. The Mechanics tab says which. Fill its tree before you start another.', 1]
-    ]],
+      ['g18', 'Commit to one league mechanic', 'One, not four. The League Mechanics page says which. Fill its tree before you start another.', 1]
+    ]]
+  ],
+
+  late: [
     ['Finish the story', 'T15', 'The Halls are one death and out. Bring a waystone with as few modifiers as you can.', [
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
       ['g20', 'Patriarch Halls and Matriarch Halls', 'Origin Spark from one, Origin Cradle from the other. Do not sell them yet.'],
@@ -37,15 +41,64 @@ const ENDGAME = {
       ['g22', 'Grab the free passive point', 'Site of the Chosen, at the foot of the Origin Tower. No monsters, just click the mote. Every character can take it. Hardcore and SSF may still be waiting for theirs.', 1],
       ['g23', 'Kill Sevira', 'Put the three Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
-    ['Now you farm', 'T15+', 'The story is done and the game opens up.', [
+    ['Now you farm', 'T15+', 'The story is done and the game opens up. Finish the Masters too, Jado last.', [
       ['g24', 'Fill the core Atlas tree', '75 points and you get every node. If you are short, run more Fortress maps with an icon.'],
-      ['g25', 'Finish Hilda, then Doryani', 'Hilda\'s last three beasts want T5, T10 and T15. Doryani wants three Nexuses and the Immured Fury.'],
-      ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.'],
-      ['g27', 'Jado last', 'Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion. One death loses the map.']
+      ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.']
     ]]
   ],
 
-  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 are also in the route, so a tick shows in both.
+  mastersIntro: [
+    'Only one Master works at a time. Swapping is free, so change before every map if you like.',
+    'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
+    'Order: Hilda first, one point in Doryani when you pass a Nexus, Jado last.'
+  ],
+
+  // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
+  masters: [
+    ['Hilda', 'First', 'The climbing Master. More Powerful bosses means more high waystones, so she is on from your first maps.', [
+      ['Where', 'Her campsite, just south-west of where you start.'],
+      ['Use her', 'Going up tiers, farming rares, stacking tablets.']
+    ], [
+      ['Mighty Prey', '25% chance for map bosses to become Powerful. Take this first.'],
+      ['Breeding Season', '15% more rare monsters, with more modifiers on them.'],
+      ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map.'],
+      ['Gutting and Skinning', '5% chance of an extra unique from pinnacle bosses.']
+    ], [
+      ['g3', 'First Great Beast', 'Do this right after your first map.', 1],
+      ['n1', 'Second Great Beast', 'Needs a T5 waystone.'],
+      ['n2', 'Third Great Beast', 'Needs T10.'],
+      ['n3', 'Fourth Great Beast', 'Needs T15. That finishes her board.']
+    ]],
+    ['Doryani', 'One point early, the rest later', 'The safety Master. If you keep dying, switch to him.', [
+      ['Where', 'Corrupted Nexuses, in the red, root-covered parts of the Atlas.'],
+      ['Use him', 'Hard maps, bosses, hunting Citadels.']
+    ], [
+      ['Stitch the Flesh', 'one extra revive in every map, up to six in total. Take this first.'],
+      ['Improved Calibration', 'prefixes or suffixes on your waystones are 25% stronger.'],
+      ['Hidden Patterns', '10% chance to open nearby maps when you finish one.'],
+      ['Head of the Snake', '25% chance of an extra unique from pinnacle bosses, but no revives in those fights.']
+    ], [
+      ['g16', 'Cleanse your first Corrupted Nexus', 'Worth a detour for the revive alone.', 1],
+      ['n4', 'Cleanse two more', 'Three in total.'],
+      ['n5', 'Kill the Immured Fury', 'It has a minimap icon now. That finishes his board.']
+    ]],
+    ['Jado', 'Last', 'The loot Master. Great board, nasty quest: die once in any of his four maps and the map is gone.', [
+      ['Where', 'The Sealed Vault, near where you start.'],
+      ['Use him', 'Uniques, strongboxes, tablet farming.']
+    ], [
+      ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
+      ['Trove Seekers', 'double the rare chests, and strongboxes are unique more often.'],
+      ['Keen Appraisal', '50% more Exceptional Items.'],
+      ['Secrets of the Azmeri', 'kill a possessed monster and you get its spirit for a while.']
+    ], [
+      ['n6', 'Sealed Vault', 'Go in with a build that does not die. Same for the next three.'],
+      ['n7', 'Jade Isles', ''],
+      ['n8', 'Sacred Reservoir', ''],
+      ['n9', 'Derelict Mansion', 'That finishes his board.']
+    ]]
+  ],
+
+  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 are also on other pages, so a tick shows on both.
   league: {
     phases: [
       ['During the campaign', 'Acts 1 to 5', 'Varric has a mission in every act. Gold hires troops, supplies pay for missions.', [
@@ -104,52 +157,52 @@ const ENDGAME = {
     ['Nothing, I just hit hard', 'Boss rushing']
   ],
 
-  // [id, name, when, why it sits here, [[label, text]], tick text]
+  // [id, tick text, name, when, why it sits here, [[label, text]]]
   mechanics: [
-    ['g21', 'The Fortress', 'From your first tower', 'Not optional. It is the only place the core Atlas points come from, and those points make everything below pay more.', [
+    ['g21', 'Arbiter of Divinity dead', 'The Fortress', 'From your first tower', 'Not optional. It is the only place the core Atlas points come from, and those points make everything below pay more.', [
       ['Start', 'Finish any Precursor Tower.'],
       ['Pays', 'The 75-point Atlas tree.'],
       ['Mistake', 'Running every icon map. There are far more points than you need, so skip the nasty ones.']
-    ], 'Arbiter of Divinity dead'],
-    ['g23', 'Conquerors castles', 'Alongside the Fortress', 'Do the questline once even if you hate it. The rarity is permanent for the league and works in every map.', [
-      ['Start', 'The Last Bastion, east of the Ziggurat. Full walkthrough in the Conquerors tab.'],
+    ]],
+    ['g23', 'Sevira dead', 'Conquerors castles', 'Alongside the Fortress', 'Do the questline once even if you hate it. The rarity is permanent for the league and works in every map.', [
+      ['Start', 'The Last Bastion, east of the Ziggurat. Full walkthrough on the Conquerors page.'],
       ['Pays', '1% item rarity per castle your faction holds. There are 100 castles, so this gets big.'],
       ['Mistake', 'Farming Sevira on repeat without checking prices. A set of Signets often costs more than she drops.']
-    ], 'Sevira dead'],
-    ['h3', 'Expedition', 'Day one, T1 and up', 'Best first farm. It works in white and magic maps, needs no tablets, and shows you the reward before you fight for it.', [
+    ]],
+    ['h3', 'The Aberration dead', 'Expedition', 'Day one, T1 and up', 'Best first farm. It works in white and magic maps, needs no tablets, and shows you the reward before you fight for it.', [
       ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
       ['Pays', 'Raw currency, runes and logbooks you can sell.'],
       ['Later', 'Grand Expeditions pay a lot and are some of the hardest maps in the game. Not yet.'],
       ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
-    ], 'The Aberration dead'],
-    ['h4', 'Abyss', 'T11 for bones, T15 for profit', 'Best second farm. If your build is already strong you can open with this instead of Expedition.', [
+    ]],
+    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'T11 for bones, T15 for profit', 'Best second farm. If your build is already strong you can open with this instead of Expedition.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Setup', 'Three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer, that is where the omens are.'],
       ['Mistake', 'Stacking tablets on it before your gear can take it.']
-    ], 'Vessel of Kulemak dead'],
-    ['h5', 'Breach', 'When you need jewellery', 'Move this up to first if your resists are a mess. Nothing fixes rings, amulets and belts faster.', [
+    ]],
+    ['h5', 'Xesht dead', 'Breach', 'When you need jewellery', 'Move this up to first if your resists are a mess. Nothing fixes rings, amulets and belts faster.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Setup', 'Breach tablets with increased hiveblood, any six-modifier map.'],
       ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
-    ], 'Xesht dead'],
-    ['h6', 'Ritual', 'Once early, then T15', 'Do a few early while uniques still sell. Skip it through the middle. Come back for the omens.', [
+    ]],
+    ['h6', 'The Bodach dead', 'Ritual', 'Once early, then T15', 'Do a few early while uniques still sell. Skip it through the middle. Come back for the omens.', [
       ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
       ['Pays', 'Uniques and omens only.'],
       ['Setup', 'Defer the expensive stuff. It comes back cheaper.'],
       ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
-    ], 'The Bodach dead'],
-    ['h7', 'Delirium', 'T11 at the earliest', 'Leave it until your clear is fast. Slow builds get nothing out of it except deaths.', [
+    ]],
+    ['h7', 'Tangmazu dead', 'Delirium', 'T11 at the earliest', 'Leave it until your clear is fast. Slow builds get nothing out of it except deaths.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
       ['Setup', 'Three Delirium tablets and a six-modifier map. Hit the rewards on your way to the boss, end the fog after it dies.']
-    ], 'Tangmazu dead'],
-    ['h8', 'Vaal Temple', 'Last, or never', 'The easiest one to skip. Quick Atziri runs are fine for a poor character above T10. The giant temple layouts eat days.', [
+    ]],
+    ['h8', 'Atziri dead', 'Vaal Temple', 'Last, or never', 'The easiest one to skip. Quick Atziri runs are fine for a poor character above T10. The giant temple layouts eat days.', [
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
       ['Mistake', 'Chasing the permanent buffs. You lose them when you die.']
-    ], 'Atziri dead']
+    ]]
   ],
 
   // [group, [tips]]
