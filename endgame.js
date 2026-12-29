@@ -47,14 +47,14 @@ const ENDGAME = {
       ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
       ['g31', 'Bookmark three or four cities', 'You want to pick one when a Grand Mirror shows up, not go looking.'],
       ['g26', 'Find the three Citadels', 'Go in a straight line and finish every tower you pass, they reveal the beams. One fragment from each opens another Arbiter of Ash.'],
-      ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. The setup is on League Mechanics.', 1]
+      ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. <button type="button" data-open="mechanics">See the setup</button>', 1]
     ]]
   ],
 
   mastersIntro: [
     'Only one Master works at a time. Swapping is free, so change before every map if you like.',
     'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
-    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Hilda for your three-tablet maps and Jado for cities.'
+    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Hilda for three different tablets, and Jado for cities or three of the same.'
   ],
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
@@ -166,7 +166,7 @@ const ENDGAME = {
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
       ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: effectiveness for each closed pit.'],
-      ['Setup', 'Before the fog: Jado and three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer.']
+      ['Setup', 'Before the fog: three Abyss tablets with increased Abyssal Depths. Same type, so Jado instead of Hilda. Clear the whole Depths and open every coffer.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
@@ -212,7 +212,7 @@ const ENDGAME = {
     ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
     ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
     ['Tablets', 'Look for the additional random modifier on both Abyss tablets and the Irradiated one. One Irradiated is enough: a second does not irradiate the map again.'],
-    ['Exiles', 'Let rogue exiles die on an Abyss. They turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
+    ['Exiles', 'Let rogue exiles die on an Abyss. They can turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
     ['Dying?', 'Doryani instead of Jado, with a third Abyss tablet in place of the Irradiated one. Stitch the Flesh gives you another revive.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
   ]],
