@@ -1,15 +1,15 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
 // The same id on two pages is on purpose (g3, g7, g16, g17, g21, g23): one tick counts on both.
-// g25 and g27 were used in an earlier version. Do not use them again.
+// g2, g25 and g27 were used in an earlier version. Do not use them again.
+// Written for players who know the game: order, thresholds, what pays and what 1.0 changed. No basics.
 const ENDGAME = {
   updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 29 December 2026',
 
   // [phase title, when, intro, [[id, what to do, how / why, important?]]]
   maps: [
     ['First maps', 'T1 to T5', 'Kill the map boss and leave. Full clearing pays badly until the Atlas tree is going.', [
-      ['g1', 'Cap fire, cold and lightning res at 75%', 'You leave Act 6 with a -60% penalty. Run plain waystones until this is fixed.', 1],
-      ['g2', 'Talk to Doryani in the Ziggurat Refuge', 'He gives you your first waystone. He also sells more, and restocks every time you level.'],
+      ['g1', 'Cap fire, cold and lightning res at 75%', 'Act 6 leaves you at -60%.', 1],
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'The Fortress rises out of the ground. That is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points. Ordinary maps give none.'],
@@ -21,12 +21,12 @@ const ENDGAME = {
       ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the first Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
       ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the second one. The third is already in the door.'],
       ['g11', 'Take Mutating Monsters and Adaptive Biology', 'They unlock after a Gateway, so keep two points spare. Tougher rares, better loot.'],
-      ['g12', 'Get chaos res to 40-50%', 'Energy shield builds need this most. Chaos does double damage to ES.'],
+      ['g12', 'Get chaos res to 40-50%', 'Higher if you are on energy shield.'],
       ['g13', 'Third Ascendancy: Trial of the Sekhemas', 'Level 60+ Djinn Barya, three floors. Easier than the ten-round Trial of Chaos for most builds.', 1],
-      ['g14', 'Kill the Arbiter of Ash', 'You can retry the quest version as often as you like. If it walls you, go and farm gear, then come back.', 1]
+      ['g14', 'Kill the Arbiter of Ash', 'The quest version has unlimited retries.', 1]
     ]],
-    ['Park in T11', 'T11 to T14', 'Do not sprint to T15. T11 is area level 75, which already drops most of the gear you want. Finish the build here.', [
-      ['g15', 'Get chaos res close to 75%', 'T11 and up is where people start dying to things they never saw.', 1],
+    ['Park in T11', 'T11 to T14', 'Do not sprint to T15. T11 is area level 75, which already drops most of the gear you want.', [
+      ['g15', 'Get chaos res close to 75%', '', 1],
       ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
       ['g17', 'Take the three Warlord castles', 'Fight the battles on the way on T1 waystones: 750 supplies each instead of about 3,500 on T15.'],
       ['g18', 'Commit to one league mechanic', 'One, not four. The League Mechanics page says which. Fill its tree before you start another.', 1]
@@ -38,7 +38,7 @@ const ENDGAME = {
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
       ['g20', 'Patriarch Halls and Matriarch Halls', 'Origin Spark from one, Origin Cradle from the other. Do not sell them yet.'],
       ['g21', 'Kill the Arbiter of Divinity', 'Combine Spark and Cradle at the Precursor Reactor, then take the Core up the Origin Tower.', 1],
-      ['g22', 'Grab the free passive point', 'Site of the Chosen, at the foot of the Origin Tower. No monsters, just click the mote. Every character can take it. Hardcore and SSF may still be waiting for theirs.', 1],
+      ['g22', 'Grab the free passive point', 'Site of the Chosen, at the foot of the Origin Tower. No monsters. Every character can take it. Hardcore and SSF may still be waiting for theirs.', 1],
       ['g23', 'Kill Sevira', 'Put the three Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Now you farm', 'T15+', 'The story is done and the game opens up. Finish the Masters too, Jado last.', [
@@ -178,8 +178,7 @@ const ENDGAME = {
     ['h4', 'Vessel of Kulemak dead', 'Abyss', 'T11 for bones, T15 for profit', 'Best second farm. If your build is already strong you can open with this instead of Expedition.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
-      ['Setup', 'Three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer, that is where the omens are.'],
-      ['Mistake', 'Stacking tablets on it before your gear can take it.']
+      ['Setup', 'Three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer, that is where the omens are.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'When you need jewellery', 'Move this up to first if your resists are a mess. Nothing fixes rings, amulets and belts faster.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
@@ -208,35 +207,25 @@ const ENDGAME = {
   // [group, [tips]]
   tips: [
     ['Speed', [
-      'Boss first, side content after. If you die to a Breach once the boss is dead, the map still counts.',
+      'Boss first, side content after. The map counts even if you die later.',
       'Powerful Map Bosses are the only ones that drop a waystone one tier higher. Never spend your best waystone on a map without one.',
-      'Got 30% movement speed on your boots? If not, that is your next purchase.',
-      'Upgrade your weapon before anything else that is not a resist.',
       'Do the quest version of every boss first. It is easier and the key is guaranteed.'
     ]],
     ['Waystones', [
-      'Every modifier on a waystone takes away a revive. At six, the first death ends the map. Stay at five or fewer until you stop dying.',
-      'Three of one tier make one of the next at the Forgemaster\'s Bench.',
-      'Ran out? Doryani sells them one tier below your best clear.',
-      'T16 only comes from corrupting a T15. It can go badly, so never gamble your last one.',
-      'Read the modifiers. Reduced recovery, minus max res and penetration are the usual killers. Reroll them.'
+      'Six modifiers means one death ends the map. Five is the line while you are still dying.',
+      'Ran out? Doryani sells them one tier below your best clear.'
     ]],
     ['Tablets', [
-      'They go in the Map Device next to the waystone. Ten uses each. Use them.',
       'Overseer tablets make the map boss Powerful. Those are your waystone sustain.',
       'Leave a mechanic\'s tablets out while you are still on its questline. They only slow you down.'
     ]],
     ['Money', [
-      'Sell stackables the same day: essences, catalysts, omens, spare waystones, Emotions. Prices do not wait for you.',
-      'Stackables go on the Currency Exchange. Gear goes in a Merchant\'s Tab with Ange, and it sells while you are offline.',
-      'Spend Exalts on gear now. Hold Divines until you have a farm that makes them back.',
-      'Filter will not load? 1.0.0c renamed some items and broke old ones. Follow NeverSink on the official site and it updates by itself. Start on Semi-Strict.',
+      'Sell stackables the same day: essences, catalysts, omens, spare waystones, Emotions.',
+      'Filter will not load? 1.0.0c renamed some items and broke old ones. Get the current version.',
       'Boss rushing: finish the Ritual and Breach quests, then keep An Audience with the King and a Breachstone in your inventory so their spots show on the Atlas. Any waystone, kill the boss, leave, sell the drops.'
     ]],
-    ['Staying alive', [
-      'A death costs 10% of a level. Past 90 that hurts more than a slow map ever will.',
-      'These are lost on one death: Patriarch Halls, Matriarch Halls, Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion.',
-      'Swapping Masters is free. Hilda to climb, Doryani when you keep dying.'
+    ['One death and it is gone', [
+      'Patriarch Halls, Matriarch Halls, Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion.'
     ]],
     ['Old advice to ignore', [
       '"Kill the Arbiter of Divinity five times to finish the Fortress." Removed in 1.0.',
