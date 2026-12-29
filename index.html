@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+SC:wght@400;700&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#111110;--card:#191918;--line:#2b2b28;--text:#e8e6df;--dim:#a19e94;--gold:#d6a94a;--p:#d6a94a;--s:#6fb6e0;--o:#8fc47a;--m:#c59bd8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 'Fontin SmallCaps','Alegreya SC',Georgia,serif}
+*{box-sizing:border-box}/* Keep the scrollbar's space on short pages, or the centred column slides sideways. */html{scrollbar-gutter:stable;background:#0b0b0a}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.4 'Fontin SmallCaps','Alegreya SC',Georgia,serif}
 /* Menu on the left, checklist panel in the middle of the window. */
 body{display:grid;grid-template-columns:230px minmax(0,1fr);background:#0b0b0a}
 #side{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;padding:14px 10px;background:var(--bg);border-right:1px solid var(--line)}
@@ -134,7 +134,7 @@ mark($('pages').children,i=>PAGES[i]===page);mark(nav.children,i=>i===cur);
 $('title').textContent=page.name;$('boss').textContent=campaign?'Final boss: '+BOSSES[cur][0]:page.goal||'';
 document.documentElement.style.setProperty('--gold',campaign?BOSSES[cur][1]:'#e3c26b');
 nav.hidden=$('alt-label').hidden=$('act-total').hidden=!campaign;$('eg-total').hidden=campaign;$('summary').hidden=!tickable;$('reset-act').textContent=campaign?'Reset Act':'Reset Page';
-const note=campaign&&ROUTE_NOTES[cur+1]||'';$('route-info').hidden=!note;$('route-note').textContent=note;
+const note=campaign&&ROUTE_NOTES[cur+1]||'';$('route-info').hidden=!campaign;$('route-info').style.visibility=note?'':'hidden';if(!note)$('route-info').open=false;$('route-note').textContent=note; // hold the row so the list starts at the same height on every act
 if(campaign)drawAct();
 else if(!loaded){$('status').textContent='';list.innerHTML='<div class="eg"><section><p>This part of the guide could not load. Refresh the page to try again.</p></section></div>'}
 else list.innerHTML=`<div class="eg">${page.html()}<footer>${E.updated}. Guide writers disagree on the first farm. This follows cArn_: Abyss first. Built from ${E.sources.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(', ')}.</footer></div>`;
