@@ -1,0 +1,25 @@
+name: Bug or wrong info
+description: Something is broken, or the guide says something that isn't true
+labels: [bug]
+type: Bug
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong, and what should it be?
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Page
+      options: [Campaign, Endgame Route, Masters, League Mechanics, Conquerors, Tips, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to reproduce, or where you saw the right info
+      description: For broken things, add your browser and whether you are on a phone. For game info, add a link or say you tested it in game, and on which patch.
+    validations:
+      required: true
