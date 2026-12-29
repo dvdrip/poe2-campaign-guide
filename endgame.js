@@ -1,18 +1,18 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
-// g3, g7, g16, g17, g21 and g23 are mentioned on several pages. The checkbox is only on Starting Maps or T15 and Farming, the others link to it.
+// g3, g7, g16, g17 and g23 are also mentioned on Masters or Conquerors. The checkbox is only on the Endgame Route, the others link to it.
 // g2, g25 and g27 were used in an earlier version. Do not use them again.
 // Written for players who know the game: order, thresholds, what pays and what 1.0 changed. No basics.
 const ENDGAME = {
   updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 29 December 2026',
 
   // [phase title, when, intro, [[id, what to do, how / why, important?]]]
-  maps: [
+  route: [
     ['First maps', 'T1 to T5', 'Kill the map boss and leave. Full clearing pays badly until the Atlas tree is going.', [
       ['g1', 'Cap fire, cold and lightning res at 75%', 'Act 6 leaves you at -60%.', 1],
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'The Fortress rises out of the ground. That is your main quest from here on.', 1],
-      ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points. Ordinary maps give none.'],
+      ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points, ordinary maps give none. There are far more points than you need, so skip the nasty ones.'],
       ['g6', 'Take waystone nodes, then essences and shrines', 'Pathkeepers and Atop the World once you run T6. Essences craft your first real gear, shrines carry a weak build. Pick up Eons of Domination on the way for Overseer tablets.'],
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details on the Conquerors page.']
     ]],
@@ -30,10 +30,7 @@ const ENDGAME = {
       ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
       ['g17', 'Take the three Warlord castles', 'Fight the battles on the way on T1 waystones: 750 supplies each instead of about 3,500 on T15.'],
       ['g18', 'Commit to one league mechanic', 'One, not four. The League Mechanics page says which. Fill its tree before you start another.', 1]
-    ]]
-  ],
-
-  late: [
+    ]],
     ['Finish the story', 'T15', 'The Halls are one death and out. Bring a waystone with as few modifiers as you can.', [
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
       ['g20', 'Patriarch Halls and Matriarch Halls', 'Origin Spark from one, Origin Cradle from the other. Do not sell them yet.'],
@@ -99,7 +96,7 @@ const ENDGAME = {
     ]]
   ],
 
-  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 have their checkbox on the route pages.
+  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 have their checkbox on the Endgame Route.
   league: {
     phases: [
       ['During the campaign', 'Acts 1 to 5', 'Varric has a mission in every act. Gold hires troops, supplies pay for missions.', [
@@ -118,7 +115,7 @@ const ENDGAME = {
         ['w7', 'Put your three Commanders to work', 'They run maps for you while you play. Front slots melee, back slots ranged, add a spare waystone. They bring items, no gold or supplies.'],
         ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. The troop battle before her is rough, so save up. Unlimited revives in softcore. Take the vault key and loot the vault before you leave.', 1]
       ]],
-      ['After Sevira', 'T15+', 'You already get the faction rarity. The rest is optional.', [
+      ['After Sevira', 'T15+', 'Every castle your faction holds now gives 1% item rarity in all your maps, for the whole league. There are 100 castles, so this gets big. The rest is optional.', [
         ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher until Beckon Warlord shows up. Burning battlegrounds always give one. Want one Warlord in particular? Clear only that castle and leave the other two up, and the beckon has to bring that one back.'],
         ['w9', 'Price check before you fight her again', 'A set of Signets often sells for more than her drops. If in doubt, sell.'],
         ['w10', 'Attack a faction castle', 'Only if you like it. The big ones need hundreds of thousands of power, which is days of production.']
@@ -160,16 +157,6 @@ const ENDGAME = {
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
   mechanics: [
-    ['g21', 'Arbiter of Divinity dead', 'The Fortress', 'From your first tower', 'Not optional. It is the only place the core Atlas points come from, and those points make everything below pay more.', [
-      ['Start', 'Finish any Precursor Tower.'],
-      ['Pays', 'The 75-point Atlas tree.'],
-      ['Mistake', 'Running every icon map. There are far more points than you need, so skip the nasty ones.']
-    ]],
-    ['g23', 'Sevira dead', 'Conquerors castles', 'Alongside the Fortress', 'Do the questline once even if you hate it. The rarity is permanent for the league and works in every map.', [
-      ['Start', 'The Last Bastion, east of the Ziggurat. Full walkthrough on the Conquerors page.'],
-      ['Pays', '1% item rarity per castle your faction holds. There are 100 castles, so this gets big.'],
-      ['Mistake', 'Farming Sevira on repeat without checking prices. A set of Signets often costs more than she drops.']
-    ]],
     ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First farm', 'Never a wrong pick: lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],

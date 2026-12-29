@@ -13,11 +13,10 @@ Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who 
 | Page | What it covers |
 |---|---|
 | Campaign | Every zone in all six acts, with the passives, Spirit, resistances and life you can miss |
-| Starting Maps | T1 to T14, up to the Arbiter of Ash |
+| Endgame Route | The whole path in order: T1 maps, the Arbiter of Ash, T15, the Arbiter of Divinity and Sevira |
 | Masters | Hilda, Doryani and Jado: who to use when, their quests and the options worth taking |
 | League Mechanics | Which mechanic first, which next, and what each one pays |
 | Conquerors | The 1.0 league, from Varric to Sevira and the castle war |
-| T15 and Farming | The Arbiter of Divinity, Sevira and what to farm after |
 | Tips | Waystones, tablets, money, and old advice that 1.0 made wrong |
 
 ![Campaign page, Act 1](docs/campaign.png)
