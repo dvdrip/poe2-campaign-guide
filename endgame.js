@@ -41,7 +41,7 @@ const ENDGAME = {
       ['g23', 'Kill Sevira', 'Put the three Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Farming', 'T15+', 'Finish the Masters too, with Jado last.', [
-      ['g24', 'Atlas: finish the core tree', 'Every node costs 75 points in total. If you are short, run more Fortress maps with an icon.'],
+      ['g24', 'Atlas: finish the core tree', '75 points fill the whole tree. If you are short, run more Fortress maps with an icon.'],
       ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
       ['h7', 'Kill Tangmazu', 'Put the Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
       ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
