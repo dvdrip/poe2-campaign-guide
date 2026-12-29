@@ -107,9 +107,10 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 #menu{display:block;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:none;color:var(--text);font-size:16px}
 #side{position:fixed;z-index:4;left:0;top:0;width:min(280px,82vw);padding-top:12px;visibility:hidden;transform:translateX(-100%);transition:transform .2s cubic-bezier(.22,1,.36,1),visibility .2s}.menu-open #side{visibility:visible;transform:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}.menu-open #shade{display:block;position:fixed;inset:0;z-index:3;background:#000a}.menu-open{overflow:hidden}
 .brand{padding:0 0 12px 12px}#close-menu{display:block;min-height:44px;margin-left:auto;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font:400 16px/24px var(--sans)}
+.eg [data-open]{min-height:44px;display:block;width:100%;text-align:left}
 #pages button,.zone-select,#acts button,.reset-controls button,.alt-toggle,#menu{min-height:44px}.reset-controls{gap:8px}.header-summary{margin-top:0}.z::after{top:15px}.z.none::after{top:18px}.z.current::after{top:13px}.tick{padding:12px}.eg .tick:has(+.tick)::before{left:23px}.ref{padding-left:52px}}
 @media(max-width:480px){.here{width:16px;opacity:1;text-align:right}.here::after{content:'○'}.current .here::after{content:'●'}
-.header-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.alt-toggle{grid-column:1/-1}.tot{gap:12px;font-size:14px}.tot b{font-size:16px}.reset-controls button{padding:0 6px}#acts{gap:0}#acts button{padding:0;font-size:15px}.eg-head{gap:8px}}
+.header-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.alt-toggle{grid-column:1/-1}.reset-controls{grid-column:2}.tot{gap:12px;font-size:14px}.tot b{font-size:16px}.reset-controls button{padding:0 6px}#acts{gap:0}#acts button{padding:0;font-size:15px}.eg-head{gap:8px}}
 @media(max-width:359px){.heading-row{min-height:46px}#boss{font-size:12px;line-height:14px}#eg-total{flex-wrap:wrap;gap:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
