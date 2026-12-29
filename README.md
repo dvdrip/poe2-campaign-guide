@@ -1,41 +1,49 @@
 # PoE 2 Campaign and Endgame Guide
 
-A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exile 2 campaign, plus an endgame guide for patch 1.0.
+A checklist for Path of Exile 2: every permanent reward in the campaign, then what to do in maps and in which order. Tick things off and it remembers where you were.
 
-**Use it:** [Open the live checklist](https://dvdrip.github.io/poe2-campaign-guide/)
+### [Open the guide](https://dvdrip.github.io/poe2-campaign-guide/)
 
-## Features
+![League Mechanics page, with a table of what to farm for what you are missing](docs/league-mechanics.png)
 
-- Sidebar with a page for each part of the game, and how far along you are. On phones it folds into a menu button
-- Campaign page with a tab for each of the six acts
-- Check off permanent rewards and track passive-point and Spirit totals
-- Click a zone row to keep it highlighted and pinned in the header
-- Toggle map-piece rewards off for alternate characters
-- Progress is saved in the browser's local storage
-- Reset a single act, a page or the entire checklist with the reset controls
-- Act 2 and Act 3 route notes reflect current area connections
-- Endgame pages:
-  - **Starting Maps**: tickable steps from T1 to T14 and the Arbiter of Ash
-  - **Masters**: Hilda, Doryani and Jado, with their quests and best options
-  - **League Mechanics**: which mechanic to do first, which next, and what each one is good for
-  - **Conquerors**: the Conquerors of Wraeclast league, from Varric to Sevira and the castle war
-  - **T15 and Farming**: the Arbiter of Divinity, Sevira and what to do after
-  - **Tips**: waystones, tablets, money, survival and outdated advice
+Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who already know the game. No install, no account.
 
-## Editing the endgame guide
+## What's in it
 
-All endgame text is in [`endgame.js`](endgame.js). It was written for patch 1.0.1 (29 December 2026), so check it after each major patch. Do not rename step ids: they are how saved ticks are matched. When you publish a change to it, raise the number in `endgame.js?v=3` in `index.html` so browsers do not mix old and new files.
+| Page | What it covers |
+|---|---|
+| Campaign | Every zone in all six acts, with the passives, Spirit, resistances and life you can miss |
+| Starting Maps | T1 to T14, up to the Arbiter of Ash |
+| Masters | Hilda, Doryani and Jado: who to use when, their quests and the options worth taking |
+| League Mechanics | Which mechanic first, which next, and what each one pays |
+| Conquerors | The 1.0 league, from Varric to Sevira and the castle war |
+| T15 and Farming | The Arbiter of Divinity, Sevira and what to farm after |
+| Tips | Waystones, tablets, money, and old advice that 1.0 made wrong |
 
-## Run locally
+![Campaign page, Act 1](docs/campaign.png)
 
-Open [`index.html`](index.html) in a modern browser. No build step or dependencies are required.
+## Good to know
 
-## Publishing
+- Click a zone to mark where you are. It stays in the header.
+- Playing an alt? "Alt: skip map pieces" hides the rewards you don't need again.
+- Some steps are on two pages. Ticking one ticks both.
+- Your ticks are saved in your browser only. Clearing site data deletes them, and they don't follow you to another device.
 
-GitHub Pages is configured to deploy the repository root from the `master` branch. Push changes to that branch to publish an update.
+## Changing the guide
 
-## Route references
+It is plain HTML and JavaScript with no build step. Open `index.html` in a browser to run it.
 
-- [Act 2 map and version history](https://www.poe2wiki.net/wiki/Act_2)
-- [Act 3 map](https://www.poe2wiki.net/wiki/Act_3)
-- [Path of Exile 2 version 1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0)
+| File | What's in it |
+|---|---|
+| `endgame.js` | All the text for the endgame pages |
+| `index.html` | The campaign data, layout and code |
+
+- **Never rename or reuse a step id** (`g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
+- **Changed `endgame.js`?** Raise the number in `endgame.js?v=3` in `index.html`, or browsers may keep showing the old text.
+- **Publishing:** GitHub Pages serves the `master` branch, so merging a pull request puts it live.
+
+## Sources
+
+The endgame sources are linked at the bottom of each endgame page. Campaign routes come from the PoE 2 Wiki: [Act 2](https://www.poe2wiki.net/wiki/Act_2), [Act 3](https://www.poe2wiki.net/wiki/Act_3) and the [1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0).
+
+This is a fan project, not affiliated with Grinding Gear Games.
