@@ -102,12 +102,12 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 @media(max-width:860px){body{display:block}main{width:auto;padding:0 16px 64px}header{padding-top:8px}
 .heading-row{align-items:center}h1{font-size:22px;line-height:28px}#boss{font-size:14px;line-height:18px}
 #menu{display:block;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:none;color:var(--text);font-size:16px}
-#side{position:fixed;z-index:4;left:0;top:0;width:min(280px,82vw);padding-top:12px;visibility:hidden;transform:translateX(-100%);transition:transform .2s cubic-bezier(.22,1,.36,1),visibility .2s}.menu-open #side{visibility:visible;transform:none}.menu-open #shade{display:block;position:fixed;inset:0;z-index:3;background:#000a}.menu-open{overflow:hidden}
+#side{position:fixed;z-index:4;left:0;top:0;width:min(280px,82vw);padding-top:12px;visibility:hidden;transform:translateX(-100%);transition:transform .2s cubic-bezier(.22,1,.36,1),visibility .2s}.menu-open #side{visibility:visible;transform:none;transition:transform .2s cubic-bezier(.22,1,.36,1)}.menu-open #shade{display:block;position:fixed;inset:0;z-index:3;background:#000a}.menu-open{overflow:hidden}
 .brand{padding:0 0 12px 12px}#close-menu{display:block;min-height:44px;margin-left:auto;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font:400 16px/24px var(--sans)}
 #pages button,.zone-select,#acts button,.reset-controls button,.alt-toggle,#menu{min-height:44px}.reset-controls{gap:8px}.header-summary{margin-top:0}.z::after{top:15px}.z.none::after{top:18px}.z.current::after{top:13px}.tick{padding:12px}.eg .tick:has(+.tick)::before{left:23px}.ref{padding-left:52px}}
 @media(max-width:480px){.here{width:16px;opacity:1;text-align:right}.here::after{content:'○'}.current .here::after{content:'●'}
 .header-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.alt-toggle{grid-column:1/-1}.tot{gap:12px;font-size:14px}.tot b{font-size:16px}.reset-controls button{padding:0 6px}#acts{gap:0}#acts button{padding:0;font-size:15px}.eg-head{gap:8px}}
-@media(max-width:340px){.heading-row{min-height:46px}#boss{font-size:12px;line-height:14px}}
+@media(max-width:340px){.heading-row{min-height:46px}#boss{font-size:12px;line-height:14px}#eg-total{flex-wrap:wrap;gap:0 12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <aside id="side"><div class="brand">Waystone<button id="close-menu" type="button">Close</button></div><nav id="pages" aria-label="Guide pages"></nav></aside><div id="shade"></div>
@@ -115,7 +115,7 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 <header>
 <div class="heading-row"><button id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button><h1 id="title">Campaign</h1><div id="boss"></div></div>
 <div id="status" aria-live="polite">Current: tap a zone name</div>
-<div class="header-summary" id="summary"><label class="alt-toggle" id="alt-label"><input id="alt-character" type="checkbox"> Alt: skip map pieces</label><div class="tot" id="eg-total" hidden><div><b id="te">0</b> steps done</div><div><i class="stone"></i>Key step</div></div><div class="tot" id="act-total"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><div class="reset-controls"><button id="reset-act" type="button">Reset Act</button><button id="reset-all" type="button">Reset All</button></div></div>
+<div class="header-summary" id="summary"><label class="alt-toggle" id="alt-label"><input id="alt-character" type="checkbox"> Alt: skip map pieces</label><div class="tot" id="eg-total" hidden><div><b id="te">0</b> steps done</div><div id="key-note"><i class="stone"></i>Key step</div></div><div class="tot" id="act-total"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><div class="reset-controls"><button id="reset-act" type="button">Reset Act</button><button id="reset-all" type="button">Reset All</button></div></div>
 <nav id="acts" aria-label="Acts"></nav>
 <details id="route-info"><summary>Route notes</summary><div id="route-note" role="note"></div></details>
 </header>
@@ -158,7 +158,7 @@ function openPage(p){page=p;set('poe2page',p.id);draw();scrollTo(0,0);if(documen
 PAGES.forEach(p=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<span>${p.name}</span><span class="count"></span>`;b.onclick=()=>openPage(p);$('pages').append(b)});
 ACTS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>{cur=i;set('poe2act',i);draw();scrollTo(0,0)};nav.append(b)});
 
-function totals(){let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,r,h,k])=>{if(done.has(id)){if(k=='p')p+=2;if(k=='s')s+=parseInt(r.slice(1))}})));$('tp').textContent=p;$('ts').textContent=s;
+function totals(){$('key-note').hidden=!list.querySelector('.tick.key');let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,r,h,k])=>{if(done.has(id)){if(k=='p')p+=2;if(k=='s')s+=parseInt(r.slice(1))}})));$('tp').textContent=p;$('ts').textContent=s;
 PAGES.forEach((q,i)=>{const all=q.id==='campaign'||loaded?q.steps():[];$('pages').children[i].querySelector('.count').textContent=all.length?`${all.filter(x=>done.has(x[0])).length}/${all.length}`:''});
 if(page.id!=='campaign'&&loaded){const all=page.steps(),next=all.find(x=>!done.has(x[0]));$('te').textContent=`${all.filter(x=>done.has(x[0])).length} / ${all.length}`;$('status').textContent=!all.length?E.updated:next?'Next: '+next[1]:'All done here'}}
 
