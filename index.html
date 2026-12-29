@@ -37,7 +37,7 @@ h1{font-size:30px;line-height:36px}
 .header-summary{margin-top:8px;flex-wrap:wrap}
 .alt-toggle{display:flex;align-items:center;gap:8px;min-height:32px;color:var(--dim);font-size:15px;white-space:nowrap;cursor:pointer}
 .tot{display:flex;gap:16px;color:var(--dim);font-size:15px;white-space:nowrap}.tot b{color:var(--text);font-size:18px;font-weight:500}
-.reset-controls{display:flex;gap:4px;margin-right:-8px}.reset-controls button{min-height:32px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:15px;white-space:nowrap}.reset-controls button:hover{background:var(--card);color:var(--text)}
+.reset-controls{display:flex;gap:4px;margin:0 -8px 0 auto}.reset-controls button{min-height:32px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:15px;white-space:nowrap}.reset-controls button:hover{background:var(--card);color:var(--text)}
 #acts{display:flex;gap:4px;margin-top:8px;padding:4px;border-radius:12px;background:var(--side)}
 #acts button{flex:1;min-height:32px;padding:0 4px;border:0;border-radius:8px;background:none;color:var(--dim);font-size:16px}#acts button:hover{color:var(--text)}
 #acts button.on{background:var(--raised);color:var(--gold);font-weight:500}
@@ -87,6 +87,7 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 .ref{padding:8px 16px 4px 56px}.ref b{font-weight:500}.ref span{display:block;color:var(--dim);font-size:16px;line-height:22px}
 /* A bare goal, such as a boss: name and link on one line. */
 .ref:not(:has(span)){display:flex;align-items:center;gap:16px;padding:0}
+.eg [data-open]{min-height:24px;padding:0;border:0;background:none;color:var(--gold);font:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .ref button{min-height:44px;padding:0;border:0;background:none;color:var(--gold);font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .eg ul{margin:8px 0 0;padding-left:20px}.eg li{margin:8px 0;padding-left:4px}.eg li::marker{color:var(--muted)}.eg li b{font-weight:500}
 .pick,.grid{width:100%;border-collapse:collapse;margin-top:8px}.pick td,.grid td,.grid th{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -115,7 +116,7 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 <aside id="side"><div class="brand">Waystone<button id="close-menu" type="button">Close</button></div><nav id="pages" aria-label="Guide pages"></nav></aside><div id="shade"></div>
 <main>
 <header>
-<div class="heading-row"><button id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button><h1 id="title">Campaign</h1><div id="boss"></div></div>
+<div class="heading-row"><button id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button><h1 id="title" tabindex="-1">Campaign</h1><div id="boss"></div></div>
 <div id="status" aria-live="polite">Current: tap a zone name</div>
 <div class="header-summary" id="summary"><label class="alt-toggle" id="alt-label"><input id="alt-character" type="checkbox"> Alt: skip map pieces</label><div class="tot" id="eg-total" hidden><div><b id="te">0</b> steps done</div><div id="key-note"><i class="stone"></i>Key step</div></div><div class="tot" id="act-total"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><div class="reset-controls"><button id="reset-act" type="button">Reset Act</button><button id="reset-all" type="button">Reset All</button></div></div>
 <nav id="acts" aria-label="Acts"></nav>
@@ -139,8 +140,8 @@ const PAGES=[
 {id:'campaign',name:'Campaign',steps:()=>ACTS.flatMap(a=>a[1].flatMap(z=>shown(z[1])))},
 {id:'route',name:'Endgame Route',goal:'Goal: Deli Abyss',steps:()=>flat(E.route),html:()=>phaseHtml(E.route)},
 {id:'masters',name:'Masters',steps:()=>own(E.masters.flatMap(m=>m[5])),html:mastersHtml},
-// No count here: only two of the six are part of the route, the rest is there when something is missing.
-{id:'mechanics',name:'League Mechanics',status:'Abyss and Delirium first, the rest only when you need it',steps:()=>[],html:mechanicsHtml},
+// optional: its ticks can be reset, but it shows no count, because nobody has to finish them.
+{id:'mechanics',name:'League Mechanics',status:'Abyss and Delirium first',optional:true,steps:()=>own(E.mechanics.map(([id,goal,name])=>[id,name])),html:mechanicsHtml},
 {id:'league',name:'Conquerors',goal:'Goal: Sevira',steps:()=>own(flat(E.league.phases)),html:leagueHtml},
 {id:'tips',name:'Tips',steps:()=>[],html:()=>E.tips.map(([t,items])=>section(t,'',bullets(items))).join('')}];
 // The route used to be two pages, saved as 'maps' and 'late'.
@@ -162,8 +163,8 @@ PAGES.forEach(p=>{const b=document.createElement('button');b.type='button';b.inn
 ACTS.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.textContent=a[0];b.onclick=()=>{cur=i;set('poe2act',i);draw();scrollTo(0,0)};nav.append(b)});
 
 function totals(){$('key-note').hidden=!list.querySelector('.tick.key');let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,r,h,k])=>{if(done.has(id)){if(k=='p')p+=2;if(k=='s')s+=parseInt(r.slice(1))}})));$('tp').textContent=p;$('ts').textContent=s;
-PAGES.forEach((q,i)=>{const all=q.id==='campaign'||loaded?q.steps():[];$('pages').children[i].querySelector('.count').textContent=all.length?`${all.filter(x=>done.has(x[0])).length}/${all.length}`:''});
-if(page.id!=='campaign'&&loaded){const all=page.steps(),next=all.find(x=>!done.has(x[0]));$('te').textContent=`${all.filter(x=>done.has(x[0])).length} / ${all.length}`;$('status').textContent=!all.length?page.status||E.updated:next?'Next: '+next[1]:'All done here'}}
+PAGES.forEach((q,i)=>{const all=q.id==='campaign'||loaded?q.steps():[];$('pages').children[i].querySelector('.count').textContent=all.length&&!q.optional?`${all.filter(x=>done.has(x[0])).length}/${all.length}`:''});
+if(page.id!=='campaign'&&loaded){const all=page.steps(),next=all.find(x=>!done.has(x[0]));$('te').textContent=`${all.filter(x=>done.has(x[0])).length} / ${all.length}`;$('status').textContent=page.status||(!all.length?E.updated:next?'Next: '+next[1]:'All done here')}}
 
 // The stone stays on the same line as the last word of the title.
 const keyTitle=t=>t.replace(/\S+$/,w=>`<i class="last">${w}<i class="stone"></i><i class="sr">, key step</i></i>`);
@@ -192,7 +193,7 @@ function draw(){const campaign=page.id==='campaign',tickable=campaign||(loaded&&
 mark($('pages').children,i=>PAGES[i]===page);mark(nav.children,i=>i===cur);
 $('title').textContent=page.name;$('boss').textContent=campaign?'Final boss: '+BOSSES[cur][0]:page.goal||'';
 document.documentElement.style.setProperty('--gold',campaign?BOSSES[cur][1]:'#e3c26b');
-nav.hidden=$('alt-label').hidden=$('act-total').hidden=!campaign;$('eg-total').hidden=campaign;$('summary').hidden=!tickable;$('reset-act').textContent=campaign?'Reset Act':'Reset Page';
+nav.hidden=$('alt-label').hidden=$('act-total').hidden=!campaign;$('eg-total').hidden=campaign||!!page.optional;$('summary').hidden=!tickable;$('reset-act').textContent=campaign?'Reset Act':'Reset Page';
 const note=campaign&&ROUTE_NOTES[cur+1]||'';$('route-info').hidden=!campaign;$('route-info').style.visibility=note?'':'hidden';if(!note)$('route-info').open=false;$('route-note').textContent=note; // hold the row so the list starts at the same height on every act
 if(campaign)drawAct();
 else if(!loaded){$('status').textContent='';list.innerHTML='<div class="eg"><section><p>This part of the guide could not load. Refresh the page to try again.</p></section></div>'}
@@ -202,7 +203,8 @@ function drawAct(){list.innerHTML='<p class="hint">Dimmed zones have no permanen
 const key=`${cur}:${i}`,visible=shown(items),empty=!visible.length;
 return `<div class="z${empty?' none':''}" data-zone="${key}"><h2><button class="zone-select" type="button"><span>${n}</span><span class="here"></span></button></h2>`+visible.map(([id,r,h,k])=>tick(id,r,h,k)).join('')+'</div>'}).join('');updateCurrentZone()}
 
-list.onclick=e=>{const link=e.target.closest('[data-goto]');if(link){const id=link.dataset.goto;openPage(homeOf(id));const box=list.querySelector(`[data-id="${id}"]`);box.closest('.tick').scrollIntoView({block:'center'});box.focus({preventScroll:true,focusVisible:true});return}
+list.onclick=e=>{const open=e.target.closest('[data-open]');if(open){openPage(PAGES.find(p=>p.id===open.dataset.open));$('title').focus({preventScroll:true});return}
+const link=e.target.closest('[data-goto]');if(link){const id=link.dataset.goto;openPage(homeOf(id));const box=list.querySelector(`[data-id="${id}"]`);box.closest('.tick').scrollIntoView({block:'center'});box.focus({preventScroll:true,focusVisible:true});return}
 const zone=e.target.closest('.z[data-zone]');if(!zone)return;current=zone.dataset.zone;set('poe2current',current);updateCurrentZone()};
 list.onchange=e=>{const id=e.target.dataset.id;e.target.checked?done.add(id):done.delete(id);save();totals()};
 $('alt-character').onchange=e=>{altCharacter=e.target.checked;set('poe2altmode',String(altCharacter));draw()};
