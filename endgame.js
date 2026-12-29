@@ -13,7 +13,7 @@ const ENDGAME = {
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'The Fortress rises out of the ground. That is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. The ones with an icon give Atlas points. Ordinary maps give none.'],
-      ['g6', 'Take the three Eons nodes first', 'Eons of Domination, Contamination and Escalation. More waystones, and the good tablets start dropping.'],
+      ['g6', 'Take waystone nodes, then essences and shrines', 'Pathkeepers and Atop the World once you run T6. Essences craft your first real gear, shrines carry a weak build. Pick up Eons of Domination on the way for Overseer tablets.'],
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
@@ -25,7 +25,7 @@ const ENDGAME = {
       ['g13', 'Third Ascendancy: Trial of the Sekhemas', 'Level 60+ Djinn Barya, three floors. Easier than the ten-round Trial of Chaos for most builds.', 1],
       ['g14', 'Kill the Arbiter of Ash', 'The quest version has unlimited retries.', 1]
     ]],
-    ['Park in T11', 'T11 to T14', 'Do not sprint to T15. T11 is area level 75, which already drops most of the gear you want.', [
+    ['Climb to T15', 'T11 to T14', 'If your build holds, keep climbing. The top bases and higher gems only drop up there. Dying more than you clear? Stay in T11 and fix your gear first.', [
       ['g15', 'Get chaos res close to 75%', '', 1],
       ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
       ['g17', 'Take the three Warlord castles', 'Fight the battles on the way on T1 waystones: 750 supplies each instead of about 3,500 on T15.'],
@@ -50,7 +50,7 @@ const ENDGAME = {
   mastersIntro: [
     'Only one Master works at a time. Swapping is free, so change before every map if you like.',
     'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
-    'Order: Hilda first, one point in Doryani when you pass a Nexus, Jado last.'
+    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Once Jado is done, he is the one to farm with.'
   ],
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
@@ -84,8 +84,9 @@ const ENDGAME = {
     ]],
     ['Jado', 'Last', 'The loot Master. Great board, nasty quest: die once in any of his four maps and the map is gone.', [
       ['Where', 'The Sealed Vault, near where you start.'],
-      ['Use him', 'Uniques, strongboxes, tablet farming.']
+      ['Use him', 'Most farms, once his board is done. Swap to Hilda or Doryani when you need what they do.']
     ], [
+      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. Why most farms run him. Needs the Arbiter of Divinity dead.'],
       ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
       ['Trove Seekers', 'double the rare chests, and strongboxes are unique more often.'],
       ['Keen Appraisal', '50% more Exceptional Items.'],
@@ -118,7 +119,7 @@ const ENDGAME = {
         ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. The troop battle before her is rough, so save up. Unlimited revives in softcore. Take the vault key and loot the vault before you leave.', 1]
       ]],
       ['After Sevira', 'T15+', 'You already get the faction rarity. The rest is optional.', [
-        ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher until Beckon Warlord shows up. Burning battlegrounds always give one. Then clear that castle again.'],
+        ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher until Beckon Warlord shows up. Burning battlegrounds always give one. Want one Warlord in particular? Clear only that castle and leave the other two up, and the beckon has to bring that one back.'],
         ['w9', 'Price check before you fight her again', 'A set of Signets often sells for more than her drops. If in doubt, sell.'],
         ['w10', 'Attack a faction castle', 'Only if you like it. The big ones need hundreds of thousands of power, which is days of production.']
       ]]
@@ -148,13 +149,13 @@ const ENDGAME = {
   // [what you are missing, go here]
   picker: [
     ['Resists, rings, amulets', 'Breach'],
-    ['Currency, and your build is weak', 'Expedition'],
-    ['Currency, and your build is fine', 'Abyss'],
+    ['Gear to craft with, or currency', 'Abyss'],
+    ['Runes and raw currency', 'Expedition'],
     ['Waystones', 'Powerful bosses + Hilda'],
-    ['A cheap unique', 'Ritual'],
+    ['One specific unique', 'Ritual'],
     ['An amulet anoint', 'Delirium'],
     ['Experience', 'Breach'],
-    ['Nothing, I just hit hard', 'Boss rushing']
+    ['A cheap T15 farm', 'Vaal Temple, for Atziri']
   ],
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
@@ -169,36 +170,39 @@ const ENDGAME = {
       ['Pays', '1% item rarity per castle your faction holds. There are 100 castles, so this gets big.'],
       ['Mistake', 'Farming Sevira on repeat without checking prices. A set of Signets often costs more than she drops.']
     ]],
-    ['h3', 'The Aberration dead', 'Expedition', 'Day one, T1 and up', 'Best first farm. It works in white and magic maps, needs no tablets, and shows you the reward before you fight for it.', [
-      ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
-      ['Pays', 'Raw currency, runes and logbooks you can sell.'],
-      ['Later', 'Grand Expeditions pay a lot and are some of the hardest maps in the game. Not yet.'],
-      ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
-    ]],
-    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'T11 for bones, T15 for profit', 'Best second farm. If your build is already strong you can open with this instead of Expedition.', [
+    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First farm', 'Never a wrong pick: lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
-      ['Setup', 'Three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer, that is where the omens are.']
+      ['Faction', 'Ulaman for currency coffers. Amanamu for the expensive omens: pull the rares out of the smoke before you kill them.'],
+      ['Setup', 'Jado and three Abyss tablets with increased Abyssal Depths. Clear the whole Depths and open every coffer.']
     ]],
-    ['h5', 'Xesht dead', 'Breach', 'When you need jewellery', 'Move this up to first if your resists are a mess. Nothing fixes rings, amulets and belts faster.', [
+    ['h5', 'Xesht dead', 'Breach', 'Second farm', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Go here first if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Setup', 'Breach tablets with increased hiveblood, any six-modifier map.'],
       ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
     ]],
-    ['h6', 'The Bodach dead', 'Ritual', 'Once early, then T15', 'Do a few early while uniques still sell. Skip it through the middle. Come back for the omens.', [
-      ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
-      ['Pays', 'Uniques and omens only.'],
-      ['Setup', 'Defer the expensive stuff. It comes back cheaper.'],
-      ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
-    ]],
-    ['h7', 'Tangmazu dead', 'Delirium', 'T11 at the earliest', 'Leave it until your clear is fast. Slow builds get nothing out of it except deaths.', [
+    ['h7', 'Tangmazu dead', 'Delirium', 'Third farm, T11 or higher', 'You want it for your anoint and for jewels: add an Emotion modifier to a decent one and it lasts you a long time. Wait until your clear is fast.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
       ['Setup', 'Three Delirium tablets and a six-modifier map. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
-    ['h8', 'Atziri dead', 'Vaal Temple', 'Last, or never', 'The easiest one to skip. Quick Atziri runs are fine for a poor character above T10. The giant temple layouts eat days.', [
+    ['h3', 'The Aberration dead', 'Expedition', 'After the Fortress', 'Steady raw currency, but a big time sink, and nothing in it fixes your gear on day one. It works without tablets, so it is still fine on a poor character.', [
+      ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
+      ['Pays', 'Raw currency, runes and logbooks you can sell.'],
+      ['Later', 'Grand Expeditions need T6 or higher, pay a lot and are some of the hardest maps in the game.'],
+      ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build lives on leech, do not let it spread.'],
+      ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
+    ]],
+    ['h6', 'The Bodach dead', 'Ritual', 'Later, unless you need a unique', 'Casual Ritual is weak, committed Ritual is great. If your build cannot start without one specific unique, do this right after Abyss.', [
+      ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
+      ['Pays', 'Uniques and omens only.'],
+      ['Setup', 'Keep 1,000 to 1,500 Tribute after your last reroll, so you can defer something expensive. It comes back cheaper.'],
+      ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
+    ]],
+    ['h8', 'Atziri dead', 'Vaal Temple', 'T15, when you want a cheap farm', 'Nothing here is urgent, so leave it until your gear is done. After that, quick Atziri runs cost almost nothing and pay well. Skip the giant layouts, they eat days.', [
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
+      ['Setup', 'Jado and T15 maps. The temple must be area level 75 or higher when the Architect dies. Take the Royal Access Chamber, then connect it to Atziri on the next run.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
       ['Mistake', 'Chasing the permanent buffs. You lose them when you die.']
     ]]
@@ -212,6 +216,7 @@ const ENDGAME = {
       'Do the quest version of every boss first. It is easier and the key is guaranteed.'
     ]],
     ['Waystones', [
+      'Armour builds: skip elemental penetration, reduced maximum resistances and extra chaos damage. Those three kill you, most of the rest you can ignore.',
       'Six modifiers means one death ends the map. Five is the line while you are still dying.',
       'Ran out? Doryani sells them one tier below your best clear.'
     ]],
@@ -222,7 +227,7 @@ const ENDGAME = {
     ['Money', [
       'Sell stackables the same day: essences, catalysts, omens, spare waystones, Emotions.',
       'Filter will not load? 1.0.0c renamed some items and broke old ones. Get the current version.',
-      'Boss rushing: finish the Ritual and Breach quests, then keep An Audience with the King and a Breachstone in your inventory so their spots show on the Atlas. Any waystone, kill the boss, leave, sell the drops.'
+      'Tablet farming is cheap and steady: Jado, the Mountain Mastery tablet option, three Irradiated tablets, mountain maps.'
     ]],
     ['One death and it is gone', [
       'Patriarch Halls, Matriarch Halls, Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion.'
@@ -237,7 +242,9 @@ const ENDGAME = {
 
   sources: [
     ['GGG 1.0.0 patch notes', 'https://pathofexile2.com/community/post/683'],
-    ['Exiles Base: Atlas order (Fubgun, Ronarray, Redviles)', 'https://exilesbase.com/blog/poe2-atlas-progression-1-0'],
+    ['cArn_: Atlas progression', 'https://www.youtube.com/watch?v=-0t1IxGOc60'],
+    ['cArn_: how to stop dying', 'https://www.youtube.com/watch?v=rtsk5lHnR30'],
+    ['Fubgun: Atlas and tree guide', 'https://www.youtube.com/watch?v=bWgTECplAQQ'],
     ['Exiles Base: 17 farms compared', 'https://exilesbase.com/blog/poe2-farming-strategies-1-0'],
     ['Exiles Base: every passive point', 'https://exilesbase.com/blog/poe2-all-passive-points'],
     ['Exiles Base: army and castles', 'https://exilesbase.com/blog/poe2-conquerors-army-and-castles'],
@@ -245,6 +252,11 @@ const ENDGAME = {
     ['mmojugg: league quest walkthrough', 'https://www.mmojugg.com/news/poe2-conquerors-of-wraeclast-guide.html'],
     ['Domistae: endgame guide', 'https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html'],
     ['Maxroll: Atlas tips (Zizaran)', 'https://maxroll.gg/poe2/getting-started/atlas-tips-and-tricks'],
+    ['Maxroll: Abyss chest farming (BawLoch)', 'https://maxroll.gg/poe2/currency/abyssal-chest-farming'],
+    ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
+    ['Maxroll: tablet farming (BawLoch)', 'https://maxroll.gg/poe2/currency/tablet-farming-strategy'],
+    ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
+    ['Maxroll: Ritual (aer0)', 'https://maxroll.gg/poe2/resources/ritual'],
     ['Maxroll: Trials of Ascendancy', 'https://maxroll.gg/poe2/getting-started/trials-of-ascendancy']
   ]
 };

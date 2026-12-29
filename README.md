@@ -24,7 +24,7 @@ A browser-based, zone-by-zone checklist for permanent rewards in the Path of Exi
 
 ## Editing the endgame guide
 
-All endgame text is in [`endgame.js`](endgame.js). It was written for patch 1.0.1 (29 December 2026), so check it after each major patch. Do not rename step ids: they are how saved ticks are matched. When you publish a change to it, raise the number in `endgame.js?v=3` in `index.html` so browsers do not mix old and new files.
+All endgame text is in [`endgame.js`](endgame.js). It was written for patch 1.0.1 (29 December 2026), so check it after each major patch. Do not rename step ids: they are how saved ticks are matched. When you publish a change to it, raise the number in `endgame.js?v=4` in `index.html` so browsers do not mix old and new files.
 
 ## Run locally
 
