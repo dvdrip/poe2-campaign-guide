@@ -1,6 +1,6 @@
-# PoE 2 Campaign and Endgame Guide
+# Waystone
 
-A checklist for Path of Exile 2: every permanent reward in the campaign, then what to do in maps and in which order. Tick things off and it remembers where you were.
+A campaign and endgame checklist for Path of Exile 2: every permanent reward in the campaign, then what to do in maps and in which order. Tick things off and it remembers where you were.
 
 ### [Open the guide](https://dvdrip.github.io/poe2-campaign-guide/)
 
