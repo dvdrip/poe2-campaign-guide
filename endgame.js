@@ -161,7 +161,7 @@ const ENDGAME = {
 
   // [id, tick text, name, when, why it sits here, [[label, text]]]
   mechanics: [
-    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First tree, from T6', 'Lots of monsters, good experience, and the bones and omens you craft your whole set with. Finish its tree before you go back to the core one.', [
+    ['h4', 'Vessel of Kulemak dead', 'Abyss', 'First tree, from T6', 'Lots of monsters, good experience, and the bones and omens you craft your whole set with. Take every point the cracks give before you go back to the core tree.', [
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
