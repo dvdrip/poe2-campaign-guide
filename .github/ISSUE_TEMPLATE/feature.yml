@@ -13,6 +13,6 @@ body:
     id: criteria
     attributes:
       label: Acceptance criteria
-      value: "- "
+      placeholder: "- The guide shows ..."
     validations:
       required: true
