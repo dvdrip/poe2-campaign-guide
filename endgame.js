@@ -1,6 +1,6 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
-// The same id on two pages is on purpose (g3, g7, g16, g17, g21, g23): one tick counts on both.
+// g3, g7, g16, g17, g21 and g23 are mentioned on several pages. The checkbox is only on Starting Maps or T15 and Farming, the others link to it.
 // g2, g25 and g27 were used in an earlier version. Do not use them again.
 // Written for players who know the game: order, thresholds, what pays and what 1.0 changed. No basics.
 const ENDGAME = {
@@ -99,7 +99,7 @@ const ENDGAME = {
     ]]
   ],
 
-  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 are also on other pages, so a tick shows on both.
+  // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 have their checkbox on the route pages.
   league: {
     phases: [
       ['During the campaign', 'Acts 1 to 5', 'Varric has a mission in every act. Gold hires troops, supplies pay for missions.', [
