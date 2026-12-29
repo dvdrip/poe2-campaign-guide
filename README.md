@@ -46,3 +46,7 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 The endgame sources are linked at the bottom of each endgame page. Campaign routes come from the PoE 2 Wiki: [Act 2](https://www.poe2wiki.net/wiki/Act_2), [Act 3](https://www.poe2wiki.net/wiki/Act_3) and the [1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0).
 
 This is a fan project, not affiliated with Grinding Gear Games.
+
+## License
+
+[MIT](LICENSE). Report security problems [privately](SECURITY.md), not in an issue.
