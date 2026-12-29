@@ -22,7 +22,7 @@ h1,h2,h3{margin:0;font-family:var(--serif);font-weight:500}
 #pages button{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:36px;padding:4px 12px;border:0;border-radius:8px;background:none;color:var(--dim);text-align:left}
 #pages button:hover{background:var(--card);color:var(--text)}
 #pages button.on{background:var(--raised);color:var(--text);font-weight:500}
-.count{flex:none;color:var(--muted);font-size:14px;font-weight:400}
+.count{flex:none;color:var(--muted);font-size:14px;font-weight:400}.on .count{color:var(--dim)}
 #menu,#shade,#close-menu{display:none}
 
 /* Page header */
@@ -83,7 +83,7 @@ label b{color:var(--o)}label.p b{color:var(--p)}label.s b{color:var(--s)}label.m
 .eg .tick b{color:var(--text);font-size:18px}
 /* The route runs through the checkboxes. A gold stone marks the steps on the main path. */
 .eg .tick:has(+.tick)::before{content:'';position:absolute;left:27px;top:36px;bottom:-16px;width:2px;background:#3a3934}
-.eg .key b::after{content:'';display:inline-block;width:9px;height:10px;margin-left:8px;background:var(--gold);clip-path:var(--hex)}.eg .key:has(:checked) b::after{background:var(--muted)}
+i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9px;height:10px;margin:0 6px 0 8px;background:var(--gold);clip-path:var(--hex)}.key:has(:checked) .stone{background:var(--muted)}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ref{padding:8px 16px 4px 56px}.ref b{font-weight:500}.ref span{display:block;color:var(--dim);font-size:16px;line-height:22px}
 .ref button{min-height:44px;padding:0;border:0;background:none;color:var(--gold);font-size:16px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .eg ul{margin:8px 0 0;padding-left:20px}.eg li{margin:8px 0;padding-left:4px}.eg li::marker{color:var(--muted)}.eg li b{font-weight:500}
@@ -104,9 +104,10 @@ label b{color:var(--o)}label.p b{color:var(--p)}label.s b{color:var(--s)}label.m
 #menu{display:block;flex:none;min-height:40px;padding:0 12px;border:1px solid var(--edge);border-radius:8px;background:none;color:var(--text);font-size:16px}
 #side{position:fixed;z-index:4;left:0;top:0;width:min(280px,82vw);padding-top:12px;visibility:hidden;transform:translateX(-100%);transition:transform .2s cubic-bezier(.22,1,.36,1),visibility .2s}.menu-open #side{visibility:visible;transform:none}.menu-open #shade{display:block;position:fixed;inset:0;z-index:3;background:#000a}.menu-open{overflow:hidden}
 .brand{padding:0 0 12px 12px}#close-menu{display:block;min-height:44px;margin-left:auto;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--dim);font:400 16px/24px var(--sans)}
-#pages button,.zone-select{min-height:44px}.z::after{top:15px}.z.none::after{top:18px}.z.current::after{top:13px}.tick{padding:12px}.eg .tick:has(+.tick)::before{left:23px}.ref{padding-left:52px}}
+#pages button,.zone-select,#acts button,.reset-controls button,.alt-toggle,#menu{min-height:44px}.reset-controls{gap:8px}.header-summary{margin-top:0}.z::after{top:15px}.z.none::after{top:18px}.z.current::after{top:13px}.tick{padding:12px}.eg .tick:has(+.tick)::before{left:23px}.ref{padding-left:52px}}
 @media(max-width:480px){.here{width:16px;opacity:1;text-align:right}.here::after{content:'○'}.current .here::after{content:'●'}
 .header-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px}.alt-toggle{grid-column:1/-1}.tot{gap:12px;font-size:14px}.tot b{font-size:16px}.reset-controls button{padding:0 6px}#acts{gap:0}#acts button{padding:0;font-size:15px}.eg-head{gap:8px}}
+@media(max-width:340px){.heading-row{min-height:46px}#boss{font-size:12px;line-height:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <aside id="side"><div class="brand">Waystone<button id="close-menu" type="button">Close</button></div><nav id="pages" aria-label="Guide pages"></nav></aside><div id="shade"></div>
@@ -114,7 +115,7 @@ label b{color:var(--o)}label.p b{color:var(--p)}label.s b{color:var(--s)}label.m
 <header>
 <div class="heading-row"><button id="menu" type="button" aria-expanded="false" aria-controls="side">Menu</button><h1 id="title">Campaign</h1><div id="boss"></div></div>
 <div id="status" aria-live="polite">Current: tap a zone name</div>
-<div class="header-summary" id="summary"><label class="alt-toggle" id="alt-label"><input id="alt-character" type="checkbox"> Alt: skip map pieces</label><div class="tot" id="eg-total" hidden><div><b id="te">0</b> steps done</div></div><div class="tot" id="act-total"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><div class="reset-controls"><button id="reset-act" type="button">Reset Act</button><button id="reset-all" type="button">Reset All</button></div></div>
+<div class="header-summary" id="summary"><label class="alt-toggle" id="alt-label"><input id="alt-character" type="checkbox"> Alt: skip map pieces</label><div class="tot" id="eg-total" hidden><div><b id="te">0</b> steps done</div><div><i class="stone"></i>Key step</div></div><div class="tot" id="act-total"><div><b id="tp">0</b> / 24 passives</div><div><b id="ts">0</b> / 100 Spirit</div></div><div class="reset-controls"><button id="reset-act" type="button">Reset Act</button><button id="reset-all" type="button">Reset All</button></div></div>
 <nav id="acts" aria-label="Acts"></nav>
 <details id="route-info"><summary>Route notes</summary><div id="route-note" role="note"></div></details>
 </header>
@@ -161,7 +162,9 @@ function totals(){let p=0,s=0;ACTS.forEach(a=>a[1].forEach(z=>z[1].forEach(([id,
 PAGES.forEach((q,i)=>{const all=q.id==='campaign'||loaded?q.steps():[];$('pages').children[i].querySelector('.count').textContent=all.length?`${all.filter(x=>done.has(x[0])).length}/${all.length}`:''});
 if(page.id!=='campaign'&&loaded){const all=page.steps(),next=all.find(x=>!done.has(x[0]));$('te').textContent=`${all.filter(x=>done.has(x[0])).length} / ${all.length}`;$('status').textContent=!all.length?E.updated:next?'Next: '+next[1]:'All done here'}}
 
-const tick=(id,title,text,cls)=>`<label class="tick ${cls}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${title}</b>${text?`<span>${text}</span>`:''}</div></label>`;
+// The stone stays on the same line as the last word of the title.
+const keyTitle=t=>t.replace(/\S+$/,w=>`<i class="last">${w}<i class="stone"></i><i class="sr">, key step</i></i>`);
+const tick=(id,title,text,cls)=>`<label class="tick ${cls}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${cls==='key'?keyTitle(title):title}</b>${text?`<span>${text}</span>`:''}</div></label>`;
 const step=(id,title,text,cls)=>{const home=homeOf(id);return !home||home===page?tick(id,title,text,cls):`<div class="ref"><b>${title}</b>${text?`<span>${text}</span>`:''}<button type="button" data-goto="${id}">${done.has(id)?'✓ Done':'Tick it'} in ${home.name}</button></div>`};
 const section=(title,when,body,cls='')=>`<section class="${cls}"><div class="eg-head"><h2>${title}</h2><span class="eg-when">${when}</span></div>${body}</section>`;
 const ticks=items=>items.map(([id,a,b,key])=>step(id,a,b,key?'key':'')).join(''),bullets=items=>`<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`,facts=rows=>`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
