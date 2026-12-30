@@ -211,10 +211,23 @@ const ENDGAME = {
     ['Every map', 'One {delirium} Delirium, one {abyss} Abyss and one {irradiated} Irradiated tablet, with Hilda. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
     ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
     ['City', 'Unforeseen Consequences, two {abyss} Abyss and one {irradiated} Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
-    ['Tablets', 'Look for the additional random modifier on both Abyss tablets and the Irradiated one. One Irradiated is enough: a second does not irradiate the map again.'],
+    ['Tablets', 'What to look for is in the list below. One Irradiated is enough: a second does not irradiate the map again.'],
     ['Exiles', 'Let rogue exiles die on an Abyss. They can turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
     ['If you keep dying', 'Doryani instead of Jado, with a third {abyss} Abyss tablet in place of the {irradiated} Irradiated one. Stitch the Flesh gives you another revive.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
+  ]],
+
+  // What to buy for that farm: [name, when, intro, [[icon, tablet, text]], [[label, text]]]. Modifier wording and numbers are PoE2DB's.
+  shop: ['Tablet shopping list', 'Before you buy or craft', 'With the core tree full, a tablet holds four modifiers. Aim for three good ones.', [
+    ['abyss', 'Abyss, before the fog', 'You run three here. Each one needs the 10 to 20% increased chance to lead to an Abyssal Depths, because the omens are down there.'],
+    ['abyss', 'Abyss, with Delirium', '1 additional random Modifier. The expensive ones also have 2 to 3 additional Rare Monsters from Abysses, about 2 Divines each on 26 December.'],
+    ['irradiated', 'Irradiated', '1 additional random Modifier. In cities, 1 additional Rogue Exile is good too, because exiles can turn Lichborn.'],
+    ['delirium', 'Delirium', 'Buy a cheap one. No modifier on it raises your Grand Mirror chance. If the fog runs out before you reach the boss, look for fog that lasts longer or dissipates slower.']
+  ], [
+    ['All tablets', 'Increased number of Rare Monsters first. Then Pack Size, Monster Rarity, Rarity of Items and monster Effectiveness.'],
+    ['Skip', 'Gold, Experience, Magic Monsters, Rare Chests, and any increased chance to contain Shrines, Strongboxes or Essences. None of the setups behind this list ask for them.'],
+    ['Search', '<span role="status">Click one to copy it.</span><br><button type="button" class="copy">"s ta" ndo</button> Abyss with the random modifier<br><button type="button" class="copy">"s ta" "o l"</button> Abyss for the Depths<br><button type="button" class="copy">ndo</button> Any tablet with the random modifier'],
+    ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
   ]],
 
   // [group, [tips]]
@@ -265,6 +278,8 @@ const ENDGAME = {
     ['Maxroll: Abyss in 200% Delirium (BawLoch)', 'https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy'],
     ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
     ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
+    ['Exiles Base: tablet crafting (BawLoch)', 'https://exilesbase.com/blog/poe2-tablet-farm-1-0'],
+    ['PoE2DB: Abyss tablet modifiers', 'https://poe2db.tw/us/Abyss_Tablet'],
     ['Exiles Base: Abyss farm (Redviles, Fubgun)', 'https://exilesbase.com/blog/poe2-abyss-farm-1-0'],
     ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
     ['Maxroll: Ritual (aer0)', 'https://maxroll.gg/poe2/resources/ritual'],
