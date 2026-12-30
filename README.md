@@ -36,7 +36,7 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 |---|---|
 | `endgame.js` | All the text for the endgame pages |
 | `index.html` | The campaign data, layout and code |
-| `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic and Master headings use the file that matches their name |
+| `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic headings and Master options use the file that matches their name |
 
 - **Never rename or reuse a step id** (`g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
 - **Changed `endgame.js`?** Raise the number after `endgame.js?v=` in `index.html`, or browsers may keep showing the old text.
