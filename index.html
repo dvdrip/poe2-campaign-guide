@@ -216,7 +216,7 @@ const key=`${cur}:${i}`,visible=shown(items),empty=!visible.length;
 return `<div class="z${empty?' none':''}" data-zone="${key}"><h2><button class="zone-select" type="button"><span>${n}</span><span class="here"></span></button></h2>`+visible.map(([id,r,h,k])=>tick(id,r,h,k)).join('')+'</div>'}).join('');updateCurrentZone()}
 
 // Search strings copy on click. If the browser blocks that, the string is selected instead.
-async function copyText(button){const status=button.parentNode.querySelector('[role=status]');status.textContent='';try{await navigator.clipboard.writeText(button.textContent);status.textContent='Copied.'}catch{getSelection().selectAllChildren(button);status.textContent='Could not copy, but it is selected.'}}
+async function copyText(button){const status=button.parentNode.querySelector('[role=status]');try{await navigator.clipboard.writeText(button.textContent);status.textContent=`Copied ${button.textContent}`}catch{getSelection().selectAllChildren(button);status.textContent='Not copied, but selected.'}}
 list.onclick=e=>{const copy=e.target.closest('.copy');if(copy){copyText(copy);return}const open=e.target.closest('[data-open]');if(open){openPage(PAGES.find(p=>p.id===open.dataset.open));$('title').focus({preventScroll:true});return}
 const link=e.target.closest('[data-goto]');if(link){const id=link.dataset.goto;openPage(homeOf(id));const box=list.querySelector(`[data-id="${id}"]`);box.closest('.tick').scrollIntoView({block:'center'});box.focus({preventScroll:true,focusVisible:true});return}
 const zone=e.target.closest('.z[data-zone]');if(!zone)return;current=zone.dataset.zone;set('poe2current',current);updateCurrentZone()};
