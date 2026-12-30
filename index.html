@@ -4,7 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@400;500&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* One accent at a time: --gold is the act's boss color on Campaign and waystone gold in the endgame. */
-:root{--side:#0f0f0e;--bg:#141413;--card:#1b1b19;--raised:#242421;--line:#ebe8e016;--edge:#ebe8e02e;--text:#ebe8e0;--dim:#aaa79e;--muted:#8b887f;--gold:#e3c26b;--p:#dcb35c;--s:#7dbbe0;--o:#98c585;--m:#c7a3d8;
+:root{--side:#0f0f0e;--bg:#141413;--card:#1b1b19;--raised:#242421;--line:#ebe8e016;--edge:#ebe8e02e;--text:#ebe8e0;--dim:#aaa79e;--muted:#9c998f;--gold:#e3c26b;--p:#dcb35c;--s:#7dbbe0;--o:#98c585;--m:#c7a3d8;
 --serif:Alegreya,Georgia,serif;--sans:'Alegreya Sans',Calibri,sans-serif;--hex:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);--ease:.15s cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 /* Keep the scrollbar's space on short pages, or the centred column slides sideways. */
@@ -56,7 +56,7 @@ input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .tick input{position:relative;z-index:1;width:24px;height:24px;border-radius:6px}.tick input::before{width:14px;height:14px}
 .tick div{min-width:0}.tick b{display:block;font-weight:500}.tick span{display:block;color:var(--dim);font-size:16px;line-height:22px}
 .tick:has(input:checked){background:none}.tick:has(input:checked):hover{background:var(--card)}
-input:checked+div b,input:checked+div span{color:var(--muted)!important}input:checked+div b{text-decoration:line-through;text-decoration-color:#8b887f80}
+input:checked+div b,input:checked+div span{color:var(--dim)!important}input:checked+div b{text-decoration:line-through;text-decoration-color:#aaa79e66}
 
 /* Campaign: the act is a road. Every zone is a stop on it, and your zone is the filled stone. */
 .z{position:relative;padding:0 0 4px 28px}
@@ -100,7 +100,7 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 
 /* Game icons */
 .ico,.big{filter:brightness(1.5)}/* tablets are dark stone on a dark page */
-.with-ico{white-space:nowrap}.ico{width:21px;height:24px;margin:-2px 5px -2px 0;vertical-align:-6px;object-fit:cover}.tick .ico{width:26px;height:26px;margin:-5px 3px -5px 1px;vertical-align:-3px}.tick:has(:checked) .ico{opacity:.5}
+.with-ico{white-space:nowrap}.ico{width:21px;height:24px;margin:-2px 5px -2px 0;vertical-align:-6px;object-fit:cover}.tick .ico{width:26px;height:26px;margin:-5px 3px -5px 1px;vertical-align:-3px}.tick:has(:checked) .ico{opacity:.7}
 .big{width:32px;height:36px;margin:-4px 10px -4px 0;vertical-align:-8px;object-fit:cover}
 .eg .options{padding:0;list-style:none}.eg .options li{display:flex;align-items:flex-start;gap:12px;margin:8px 0;padding:0}.tile{flex:none;width:32px;height:32px}.options div{padding-top:4px}.face{width:64px;height:64px;margin:0 14px 8px 0;border-radius:12px;background:var(--card);vertical-align:middle;filter:brightness(1.4)}.options .big{flex:none;margin:0}.options+dl{margin-top:16px}.copy{min-height:32px;margin:4px 4px 0 0;padding:0 8px;border:0;border-radius:8px;background:var(--raised);color:var(--text);font:.9em ui-monospace,Consolas,monospace;white-space:nowrap;-webkit-user-select:text;user-select:text}.copy:hover{background:var(--edge)}
 #credit{margin:32px 0 0;color:var(--muted);font-size:14px;line-height:20px;text-wrap:pretty}
