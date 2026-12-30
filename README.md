@@ -15,7 +15,7 @@ Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who 
 | Campaign | Every zone in all six acts, with the passives, Spirit, resistances and life you can miss |
 | Endgame Route | The whole path in order: T1 maps, the Arbiter of Ash, T15, the Arbiter of Divinity, Sevira and your first 200% city |
 | Masters | Hilda, Doryani and Jado: who to use when, their quests and the options to take |
-| League Mechanics | The Abyss in Delirium fog setup, both trees, and what to run when you are short on something |
+| League Mechanics | The Abyss in Delirium fog setup, a tablet shopping list, both trees, and what to run when you are short on something |
 | Conquerors | The 1.0 league, from Varric to Sevira and the castle war |
 | Tips | Waystones, tablets, money, and old advice that 1.0 made wrong |
 
