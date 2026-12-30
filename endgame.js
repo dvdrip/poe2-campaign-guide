@@ -66,7 +66,7 @@ const ENDGAME = {
       ['Mighty Prey', '25% chance for map bosses to become Powerful. Take this first.'],
       ['Breeding Season', '15% more rare monsters, with more modifiers on them.'],
       ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map, so 24% with your three.'],
-      ['Gutting and Skinning', '5% chance of an extra unique from pinnacle bosses.']
+      ['Claimed Territories', '45% chance that Overlord\'s Influence and Overlord\'s Domain add twice as much to maps with a Powerful boss. Pick Rogue Exiles in Overlord\'s Domain, because exiles can turn Lichborn on an Abyss.']
     ], [
       ['g3', 'First Great Beast', 'Do this right after your first map.', 1],
       ['n1', 'Second Great Beast', 'Needs a T5 waystone.'],
