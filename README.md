@@ -36,6 +36,7 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 |---|---|
 | `endgame.js` | All the text for the endgame pages |
 | `index.html` | The campaign data, layout and code |
+| `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic and Master headings use the file that matches their name |
 
 - **Never rename or reuse a step id** (`g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
 - **Changed `endgame.js`?** Raise the number after `endgame.js?v=` in `index.html`, or browsers may keep showing the old text.
@@ -45,8 +46,10 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 
 The endgame sources are linked at the bottom of each endgame page. Campaign routes come from the PoE 2 Wiki: [Act 2](https://www.poe2wiki.net/wiki/Act_2), [Act 3](https://www.poe2wiki.net/wiki/Act_3) and the [1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0).
 
-This is a fan project, not affiliated with Grinding Gear Games.
+This is an unofficial fan project, not affiliated with or endorsed by Grinding Gear Games.
 
 ## License
 
-[MIT](LICENSE). Report security problems [privately](SECURITY.md), not in an issue.
+[MIT](LICENSE) for the code and text. The images in `icons/` and the game art shown in `docs/` belong to Grinding Gear Games and are not covered by it.
+
+Report security problems [privately](SECURITY.md), not in an issue.
