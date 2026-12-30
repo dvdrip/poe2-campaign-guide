@@ -226,7 +226,7 @@ const ENDGAME = {
   ], [
     ['All tablets', 'Increased number of Rare Monsters first. Then Pack Size, Monster Rarity, Rarity of Items and monster Effectiveness.'],
     ['Skip', 'Gold, Experience, Magic Monsters, Rare Chests, and any increased chance to contain Shrines, Strongboxes or Essences. None of the setups behind this list ask for them.'],
-    ['Search', 'Click one to copy it. <span role="status"></span><br><button type="button" class="copy">"s ta" ndo</button> Abyss with the random modifier<br><button type="button" class="copy">"s ta" "o l"</button> Abyss for the Depths<br><button type="button" class="copy">ndo</button> Any tablet with the random modifier'],
+    ['Search', '<span role="status">Click one to copy it.</span><br><button type="button" class="copy">"s ta" ndo</button> Abyss with the random modifier<br><button type="button" class="copy">"s ta" "o l"</button> Abyss for the Depths<br><button type="button" class="copy">ndo</button> Any tablet with the random modifier'],
     ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
   ]],
 
