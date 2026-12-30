@@ -218,15 +218,15 @@ const ENDGAME = {
   ]],
 
   // What to buy for that farm: [name, when, intro, [[icon, tablet, text]], [[label, text]]]. Modifier wording and numbers are PoE2DB's.
-  shop: ['Tablet shopping list', 'Before you buy or craft', 'With the core tree full, a tablet holds four modifiers. Two good ones are enough to run it.', [
-    ['abyss', 'Abyss, before the fog', '10 to 20% increased chance to lead to an Abyssal Depths, on all three. The omens are down there.'],
-    ['abyss', 'Abyss, in the fog', '1 additional random Modifier. The expensive ones also have 2 to 3 additional Rare Monsters from Abysses, about 2 Divines each on 26 December.'],
+  shop: ['Tablet shopping list', 'Before you buy or craft', 'With the core tree full, a tablet holds four modifiers. Aim for three good ones.', [
+    ['abyss', 'Abyss, before the fog', 'You run three here. Each one needs the 10 to 20% increased chance to lead to an Abyssal Depths, because the omens are down there.'],
+    ['abyss', 'Abyss, with Delirium', '1 additional random Modifier. The expensive ones also have 2 to 3 additional Rare Monsters from Abysses, about 2 Divines each on 26 December.'],
     ['irradiated', 'Irradiated', '1 additional random Modifier. In cities, 1 additional Rogue Exile is good too, because exiles can turn Lichborn.'],
     ['delirium', 'Delirium', 'Buy a cheap one. No modifier on it raises your Grand Mirror chance. If the fog runs out before you reach the boss, look for fog that lasts longer or dissipates slower.']
   ], [
     ['All tablets', 'Increased number of Rare Monsters first. Then Pack Size, Monster Rarity, Rarity of Items and monster Effectiveness.'],
-    ['Skip', 'Gold, Experience, Magic Monsters, Rare Chests, and any increased chance to contain Shrines, Strongboxes or Essences.'],
-    ['Search', '<code>"s ta" ndo</code> finds Abyss tablets with the random modifier, <code>"s ta" "o l"</code> the ones for the Depths. <code>ndo</code> alone finds the random modifier on any tablet.'],
+    ['Skip', 'Gold, Experience, Magic Monsters, Rare Chests, and any increased chance to contain Shrines, Strongboxes or Essences. None of the setups behind this list ask for them.'],
+    ['Search', 'Click one to copy it. <span role="status"></span><br><button type="button" class="copy">"s ta" ndo</button> Abyss with the random modifier<br><button type="button" class="copy">"s ta" "o l"</button> Abyss for the Depths<br><button type="button" class="copy">ndo</button> Any tablet with the random modifier'],
     ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
   ]],
 
