@@ -166,13 +166,13 @@ const ENDGAME = {
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
       ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: effectiveness for each closed pit.'],
-      ['Setup', 'Before the fog: three Abyss tablets with increased Abyssal Depths. Same type, so Jado instead of Hilda. Clear the whole Depths and open every coffer.']
+      ['Setup', 'Before the fog: three {abyss} Abyss tablets with increased Abyssal Depths. Same type, so Jado instead of Hilda. Clear the whole Depths and open every coffer.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Points', 'Stronghold maps, then 3 for every Xesht kill after the first.'],
-      ['Setup', 'Breach tablets with increased hiveblood, any six-modifier map.'],
+      ['Setup', '{breach} Breach tablets with increased hiveblood, any six-modifier map.'],
       ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
     ]],
     ['h7', 'Tangmazu dead', 'Delirium', 'Second tree, T11 or higher', 'Run it for your amulet anoint and for jewels. A decent jewel with an Emotion modifier lasts you a long time. Start this once you clear maps fast.', [
@@ -180,7 +180,7 @@ const ENDGAME = {
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
       ['Points', 'One per questline map, then more for every Tangmazu kill. The tree takes 31.'],
       ['Tree', 'Recurring Nightmares: take the four extra maps in the fog. Most small passives give 5% more Grand Mirror chance.'],
-      ['Setup', 'One Delirium tablet, next to the Abyss and the Irradiated one. Hit the rewards on your way to the boss, end the fog after it dies.']
+      ['Setup', 'One {delirium} Delirium tablet, next to the {abyss} Abyss and the {irradiated} Irradiated one. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
     ['h3', 'The Aberration dead', 'Expedition', 'For runes and currency', 'It pays steady raw currency, but it takes a lot of time and does not fix your gear early on. It works without tablets, so you can run it on a poor character.', [
       ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
@@ -208,12 +208,12 @@ const ENDGAME = {
 
   // The farm this guide is built for: [name, when, why, [[label, text]]]. No checkbox.
   combo: ['Your farm: Abyss in Delirium fog', 'T15, both trees full', 'A 200% map costs 1 to 2 Divines to set up and one death loses most of it. You are ready when a normal Abyss map takes you three to five minutes and rares die in a hit or two.', [
-    ['Every map', 'One Delirium, one Abyss and one Irradiated tablet, with Hilda. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
+    ['Every map', 'One {delirium} Delirium, one {abyss} Abyss and one {irradiated} Irradiated tablet, with Hilda. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
     ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
-    ['City', 'Unforeseen Consequences, two Abyss and one Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
+    ['City', 'Unforeseen Consequences, two {abyss} Abyss and one {irradiated} Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
     ['Tablets', 'Look for the additional random modifier on both Abyss tablets and the Irradiated one. One Irradiated is enough: a second does not irradiate the map again.'],
     ['Exiles', 'Let rogue exiles die on an Abyss. They can turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
-    ['If you keep dying', 'Doryani instead of Jado, with a third Abyss tablet in place of the Irradiated one. Stitch the Flesh gives you another revive.'],
+    ['If you keep dying', 'Doryani instead of Jado, with a third {abyss} Abyss tablet in place of the {irradiated} Irradiated one. Stitch the Flesh gives you another revive.'],
     ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
   ]],
 
@@ -230,7 +230,7 @@ const ENDGAME = {
       'If you run out, Doryani sells waystones one tier below your best clear.'
     ]],
     ['Tablets', [
-      'Overseer tablets make the map boss Powerful. Use them to keep getting waystones.',
+      '{overseer} Overseer tablets make the map boss Powerful. Use them to keep getting waystones.',
       'Leave a mechanic\'s tablets out while you are still on its questline. They only slow you down.'
     ]],
     ['Money', [
