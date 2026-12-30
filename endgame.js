@@ -20,8 +20,8 @@ const ENDGAME = {
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
       ['g29', 'Start Abyss at the Well of Souls', 'It is in the east. Every map along the cracks has an Abyss, and those maps fill its tree. Use the bones and omens to craft your gear as you climb.', 1],
       ['g8', 'Visit the Burning Monolith', 'Gives you the quest for both Gateways.'],
-      ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the first Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
-      ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the second one. The third is already in the door.'],
+      ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the {ancient-crisis-fragment} Ancient Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
+      ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the {weathered-crisis-fragment} Weathered Crisis Fragment. The third is already in the door.'],
       ['g11', 'Atlas: Mutating Monsters and Adaptive Biology', 'They unlock after a Gateway, so keep two points spare. Rares get tougher and drop better loot.'],
       ['g12', 'Get chaos res to 40-50%', 'Higher if you are on energy shield.'],
       ['g13', 'Third Ascendancy: Trial of the Sekhemas', 'Level 60+ Djinn Barya, three floors. Easier than the ten-round Trial of Chaos for most builds.', 1],
@@ -35,18 +35,18 @@ const ENDGAME = {
     ]],
     ['Finish the story', 'T15', 'You lose a Halls map if you die once, so use a waystone with as few modifiers as you can.', [
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
-      ['g20', 'Patriarch Halls and Matriarch Halls', 'Origin Spark from one, Origin Cradle from the other. Do not sell them yet.'],
+      ['g20', 'Patriarch Halls and Matriarch Halls', '{origin-spark} Origin Spark from one, {origin-cradle} Origin Cradle from the other. Do not sell them yet.'],
       ['g21', 'Kill the Arbiter of Divinity', 'Combine Spark and Cradle at the Precursor Reactor, then take the Core up the Origin Tower.', 1],
       ['g22', 'Grab the free passive point', 'It is at the Site of the Chosen, at the foot of the Origin Tower. There are no monsters, and every character can take it. In Hardcore and SSF it may not be available yet.', 1],
-      ['g23', 'Kill Sevira', 'Put the three Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
+      ['g23', 'Kill Sevira', 'Put the three {seviras-signet} Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Farming', 'T15+', 'Finish the Masters too, with Jado last.', [
       ['g24', 'Atlas: finish the core tree', '75 points fill the whole tree. If you are short, run more Fortress maps with an icon.'],
-      ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
-      ['h7', 'Kill Tangmazu', 'Put the Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
+      ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop {kulemaks-invitation} Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
+      ['h7', 'Kill Tangmazu', 'Put the {ravens-reflection} Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
       ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
       ['g31', 'Bookmark three or four cities', 'Pick them before a Grand Mirror shows up.'],
-      ['g26', 'Find the three Citadels', 'Travel in a straight line and finish every tower you pass. Towers reveal the beams that mark Citadels. One fragment from each opens another Arbiter of Ash.'],
+      ['g26', 'Find the three Citadels', 'Travel in a straight line and finish every tower you pass. Towers reveal the beams that mark Citadels. Each one drops a different Crisis Fragment: {ancient-crisis-fragment} Ancient, {faded-crisis-fragment} Faded or {weathered-crisis-fragment} Weathered. All three open another Arbiter of Ash.'],
       ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. <button type="button" data-open="mechanics">See the setup</button>', 1]
     ]]
   ],
