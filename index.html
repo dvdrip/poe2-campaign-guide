@@ -102,7 +102,7 @@ i{font-style:normal}.last{white-space:nowrap}.stone{display:inline-block;width:9
 .ico,.big{filter:brightness(1.5)}/* tablets are dark stone on a dark page */
 .with-ico{white-space:nowrap}.ico{width:21px;height:24px;margin:-2px 5px -2px 0;vertical-align:-6px;object-fit:cover}
 .big{width:32px;height:36px;margin:-4px 10px -4px 0;vertical-align:-8px;object-fit:cover}
-.tile{width:32px;height:32px;margin:-4px 10px -4px 0;vertical-align:-7px}
+.eg .options{padding:0;list-style:none}.eg .options li{display:flex;align-items:flex-start;gap:12px;margin:8px 0;padding:0}.tile{flex:none;width:32px;height:32px}.options div{padding-top:4px}
 #credit{margin:32px 0 0;color:var(--muted);font-size:14px;line-height:20px;text-wrap:pretty}
 
 #reset-dialog{width:min(376px,calc(100vw - 32px));padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text)}#reset-dialog::backdrop{background:#000a}#reset-message{margin:0 0 24px}
@@ -179,11 +179,11 @@ const keyTitle=t=>t.replace(/\S+$/,w=>`<i class="last">${w}<i class="stone"></i>
 const tick=(id,title,text,cls)=>`<label class="tick ${cls}"><input type="checkbox" data-id="${id}" ${done.has(id)?'checked':''}><div><b>${cls==='key'?keyTitle(title):title}</b>${text?`<span>${text}</span>`:''}</div></label>`;
 const step=(id,title,text,cls)=>{const home=homeOf(id);return !home||home===page?tick(id,title,text,cls):`<div class="ref"><b>${title}</b>${text?`<span>${text}</span>`:''}<button type="button" data-goto="${id}">${done.has(id)?'✓ Done':'Tick it'} in ${home.name}</button></div>`};
 // Game icons live in icons/. The guide text writes one as {abyss}. The name after it stays on the same line, and the picture needs no alt text.
-const icon=(name,cls='ico')=>`<img class="${cls}" src="icons/${name.toLowerCase().replace(' ','-')}.webp" alt="" width="22" height="22">`,withIcons=html=>html.replace(/\{([a-z-]+)\} (\S+)/g,(m,name,word)=>`<i class="with-ico">${icon(name)}${word}</i>`);
+const icon=(name,cls='ico')=>`<img class="${cls}" src="icons/${name.toLowerCase().replace(/ /g,'-')}.webp" alt="" width="22" height="22">`,withIcons=html=>html.replace(/\{([a-z-]+)\} (\S+)/g,(m,name,word)=>`<i class="with-ico">${icon(name)}${word}</i>`);
 const section=(title,when,body,cls='',pic='')=>`<section class="${cls}"><div class="eg-head"><h2>${pic}${title}</h2><span class="eg-when">${when}</span></div>${body}</section>`;
 const ticks=items=>items.map(([id,a,b,key])=>step(id,a,b,key?'key':'')).join(''),bullets=items=>`<ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`,facts=rows=>`<dl>${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const phaseHtml=phases=>phases.map(([t,when,intro,items])=>section(t,when,`<p>${intro}</p>${ticks(items)}`)).join('');
-function mastersHtml(){return section('How they work','',bullets(E.mastersIntro))+E.masters.map(([name,when,why,rows,options,items])=>section(name,when,`<p>${why}</p>${facts(rows)}${ticks(items)}<h3>Options to take</h3>${bullets(options.map(([n,t])=>`<b>${n}</b>: ${t}`))}`,'mech',icon(name,'tile'))).join('')}
+function mastersHtml(){return section('How they work','',bullets(E.mastersIntro))+E.masters.map(([name,when,why,rows,options,items])=>section(name,when,`<p>${why}</p>${facts(rows)}${ticks(items)}<h3>Options to take</h3><ul class="options" role="list">${options.map(([n,t])=>`<li>${icon(n,'tile')}<div><b>${n}</b>: ${t}</div></li>`).join('')}</ul>`,'mech')).join('')}
 function mechanicsHtml(){const [farmName,farmWhen,farmWhy,farmRows]=E.combo,mech=([id,goal,name,when,why,rows])=>section(name,when,`<p>${why}</p>${facts(rows)}${step(id,goal,'','')}`,'mech',icon(name,'big')),yours=m=>homeOf(m[0]);
 return section(farmName,farmWhen,`<p>${farmWhy}</p>${facts(farmRows)}`,'mech')+E.mechanics.filter(yours).map(mech).join('')+section('If you are missing something','',`<p>Everything below is optional. Leave its tree empty.</p><table class="pick">${E.picker.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`)+E.mechanics.filter(m=>!yours(m)).map(mech).join('')}
 function leagueHtml(){return phaseHtml(E.league.phases)+E.league.tables.map(([t,head,rows])=>section(t,'',`<table class="grid"><tr>${head.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table>`)).join('')+section('Losing fewer troops','',bullets(E.league.tips))}
