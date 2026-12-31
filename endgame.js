@@ -15,7 +15,7 @@ const ENDGAME = {
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'This makes the Fortress appear. It is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. Only the ones with an icon give Atlas points. There are far more points than you need, so skip the hard ones.'],
-      ['g6', 'Atlas: waystone nodes, then shrines, then essences', 'Shrines make the climb easier. Use essences to craft your first good gear. Take Pathkeepers and Atop the World once you run T6. Pick up Eons of Domination and Eons of Contamination on the way, because Overseer and Irradiated tablets do not drop without them.'],
+      ['g6', 'Atlas: waystone nodes, then shrines, then essences', 'Shrines make the climb easier. Use essences to craft your first good gear. Take Pathkeepers and Atop the World once you run T6. Pick up Eons of Domination on the way, because Overseer tablets do not drop without it.'],
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, because troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
@@ -24,13 +24,13 @@ const ENDGAME = {
       ['g9', 'Western Gateway, then the Western Enigma Chamber', 'Count Geonor drops the {ancient-crisis-fragment} Ancient Crisis Fragment. It is guaranteed, so use the lowest tier the map accepts.'],
       ['g10', 'Eastern Gateway, then the Eastern Enigma Chamber', 'Doryani drops the {weathered-crisis-fragment} Weathered Crisis Fragment. The third is already in the door.'],
       ['g11', 'Atlas: Mutating Monsters and Adaptive Biology', 'They unlock after a Gateway, so keep two points spare. Rares get tougher and drop better loot.'],
-      ['g12', 'Get chaos res to 40-50%', 'Higher if you are on energy shield.'],
+      ['g12', 'Get chaos res to 40 to 50%', 'Higher if you are on energy shield.'],
       ['g13', 'Third Ascendancy: Trial of the Sekhemas', 'Level 60+ Djinn Barya, three floors. Easier than the ten-round Trial of Chaos for most builds.', 1],
       ['g14', 'Kill the Arbiter of Ash', 'The quest version has unlimited retries.', 1]
     ]],
     ['Climb to T15', 'T11 to T14', 'Keep climbing while your build can take it, because the top bases and higher gems only drop up there. If you die more often than you clear, stay in T11 and fix your gear first.', [
       ['g15', 'Get chaos res close to 75%', '', 1],
-      ['g16', 'Cleanse one Corrupted Nexus for Doryani', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map.'],
+      ['g16', 'Cleanse your first Corrupted Nexus', 'Look for the red, root-covered areas. Take Stitch the Flesh for an extra revive in every map. Leave the cleansed maps around it for the Cleansed farm later.'],
       ['g17', 'Take the three Warlord castles', 'Use T1 waystones for the battles on the way. They cost 750 supplies each, instead of about 3,500 on T15.'],
       ['g30', 'Start Delirium at the Withered Willow', 'It is in the south-west. Push a fog bank to 100%, then clear the seven-wave Simulacrum for the Raven\'s Reflection. Start this once you clear maps fast.', 1]
     ]],
@@ -55,7 +55,7 @@ const ENDGAME = {
   mastersIntro: [
     'Only one Master works at a time. Swapping is free, so change before every map if you like.',
     'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
-    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Doryani for everyday maps and Jado for Cleansed areas.'
+    'Quest order: Hilda first, one point in Doryani at T11 to T14, Jado last. Then Doryani for everyday maps and Jado for Cleansed areas.'
   ],
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
@@ -86,12 +86,12 @@ const ENDGAME = {
       ['Head of the Snake', '25% chance of an extra unique from pinnacle bosses, but no revives in those fights.']
     ], [
       ['g16', 'Cleanse your first Corrupted Nexus', 'Go out of your way for this one. Your first point goes into Stitch the Flesh, for the extra revive.', 1],
-      ['n4', 'Cleanse two more', 'Three in total.'],
+      ['n4', 'Cleanse two more', 'Three in total. Save the maps around these too.'],
       ['n5', 'Kill the Immured Fury', 'It has a minimap icon now. That finishes his board.']
     ]],
     ['Jado', 'Last', 'Most of his options give more loot. His quest has four maps, and you lose a map if you die in it once.', [
       ['Where', 'The Sealed Vault, near where you start.'],
-      ['Use him', 'Cleansed areas with three Abyss tablets.']
+      ['Use him', 'Cleansed areas with three Abyss tablets and the first four options below. Secrets of the Azmeri is a swap.']
     ], [
       ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. This is why he goes with Cleansed areas, where the tablets matter most. Needs the Arbiter of Divinity dead.'],
       ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
@@ -109,16 +109,16 @@ const ENDGAME = {
   // Conquerors of Wraeclast, 1.0 league only. Steps g7, g17 and g23 have their checkbox on the Endgame Route.
   league: {
     phases: [
-      ['During the campaign', 'Acts 1 to 5', 'Varric has a mission in every act. Gold hires troops, supplies pay for missions.', [
+      ['During the campaign', 'Acts 1 to 5', 'Varric has a mission in each of them. Gold hires troops, supplies pay for missions.', [
         ['w1', 'Free Varric in Clearfell', 'Kill the Court Guards around the caravan and open it. Then empty the supplies cache in the Grelwood.'],
         ['w2', 'Unlock his reforging bench', 'Summon him in the Mausoleum of the Praetor and beat the Sanguar Acolyte.'],
         ['w3', 'Do his mission in each new town', 'Ardura Caravan, Ziggurat Encampment, Kingsmarch, then The Hideaway. Open the treasury each time before you leave.']
       ]],
       ['Build the army', 'First maps', 'Keep the army small and good. Enemies on regular battlegrounds grow with it.', [
-        ['g7', 'Claim the Last Bastion and pick a faction', 'Your item rarity bonus grows with every castle your faction holds. You can switch later, but you rebuild from zero and wait 72 hours before the next switch. The Faction Panel, top left on the outer Atlas, lists the castles your side has.', 1],
+        ['g7', 'Claim the Last Bastion and pick a faction', 'After Sevira, your item rarity bonus grows with every castle your faction holds. You can switch later, but you rebuild from zero and wait 72 hours before the next switch. The Faction Panel, top left on the outer Atlas, lists the castles your side has.', 1],
         ['w4', 'Build for better troops, not faster hiring', 'The cheap route for each faction is in the table below.', 1],
         ['w5', 'Replace your losses at the bastion', 'Most troops cost about 10 gold per point of power there. Outposts on the Atlas charge 25 and never restock. Keep spare troops for Sevira.'],
-        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more life and damage than the normal troop and Elites 100% more. You only have eight slots, so fill them with the best you can get.']
+        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more Army Power than the normal troop and Elites 100% more. You only have eight slots, so fill them with the best you can get.']
       ]],
       ['The Sovereign of Silas', 'Once your build is steady', 'Take three castles, then kill the boss. Do this once, whatever you farm.', [
         ['g17', 'Take the three Warlord castles', 'Rathmire, Lazarin and Morukoa, any order. In each one: kill the Warlord, open the vault, free the Commander, take the Signet.', 1],
@@ -148,7 +148,7 @@ const ENDGAME = {
       'Fight next to your army and kill the archers yourself. Enemies far away from your troops take much less damage.',
       'If your army dies, use the reattempt button. You start the battle again with every troop back.',
       'Troops that block ranged attacks take 75% less from arrows. Those go in front.',
-      'If you are low on supplies, run T15 waystones with six modifiers and as many tablets as fit. War Supplies maps have three supply chests.'
+      'If you are low on supplies, run normal T15 maps with six modifiers and as many tablets as fit. A T15 battle costs supplies. War Supplies maps have three supply chests.'
     ]
   },
 
@@ -167,7 +167,7 @@ const ENDGAME = {
       ['Start', 'Well of Souls, east. Follow the cracks, every map on them has an Abyss.'],
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
-      ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: effectiveness for each closed pit.'],
+      ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: Effectiveness for each closed Pit.'],
       ['Setup', 'See your farm at the top. Clear the whole Depths, open every coffer, and let the last rares clone themselves before you kill them.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
@@ -233,7 +233,7 @@ const ENDGAME = {
   // What is easy or bad for the Squire is worked out from Ruetoo's build: elemental crit damage, minions with full accuracy, Elemental Weakness as an aura.
   maps: ['Waystone modifiers', 'T15', 'Every modifier that makes a map harder also adds a bonus. Look at two totals: 30% or more Monster Rarity first, then 25% or more monster Effectiveness.', [
     ['Best six', 'Increased Monster Damage, more Monster Life, Extra Fire damage, Armoured, Enfeeble and Ignited Ground. Together that is 66% Monster Rarity and 47% Effectiveness.'],
-    ['Skip', 'Reduced Extra Damage from Critical Hits, Monster Elemental Resistances and less effect of Curses, because they cut the Squire\'s damage. Reduced maximum Resistances, elemental Penetration, extra Chaos damage and Break Armour, because they get you killed.'],
+    ['Skip', 'Reduced Extra Damage from Critical Hits, Monster Elemental Resistances and less effect of Curses, because they cut the Squire Knight\'s damage. Reduced maximum Resistances, elemental Penetration, extra Chaos damage and Break Armour, because they get you killed.'],
     ['Squire', 'Armoured, Evasive and Enfeeble should barely matter to it. It deals elemental damage, minions always have full accuracy, and the curse lands on you. Ignited Ground is free too if you are immune to ignite.'],
     ['Cheap', 'Any T15 with six modifiers, 30% Monster Rarity and nothing from the skip list.'],
     ['Eight', 'Redviles runs eight modifiers. Start with six and go up when the Squire stops dying. It takes 15 seconds to come back. At six you get one spare revive with Doryani\'s Stitch the Flesh and none with Jado.']
@@ -242,12 +242,12 @@ const ENDGAME = {
   // [group, [tips]]
   tips: [
     ['Speed', [
-      'Boss first, side content after. The map counts even if you die later.',
+      'While you climb: boss first, side content after. The map counts even if you die later. On the Abyss and Delirium farm it is the other way round.',
       'Powerful Map Bosses are the only ones that drop a waystone one tier higher. Never spend your best waystone on a map without one.',
       'Do the quest version of every boss first. It is easier and the key is guaranteed.'
     ]],
     ['Waystones', [
-      'Armour builds: skip elemental penetration, reduced maximum resistances and extra chaos damage. Those three kill you, but you can ignore most of the rest.',
+      'Use the skip list under Waystone modifiers on the League Mechanics page while you climb too.',
       'With six modifiers, one death ends the map unless you run Doryani with Stitch the Flesh. Until that is enough, stay at five and leave the farm for later.',
       'If you run out, Doryani sells waystones one tier below your best clear.'
     ]],
@@ -257,7 +257,7 @@ const ENDGAME = {
     ]],
     ['Money', [
       'Sell stackables the same day: essences, catalysts, omens, spare waystones, Emotions.',
-      'If your loot filter does not load, get the current version. 1.0.0c renamed some items and broke old filters.'
+      'Update your loot filter if it is older than 1.0.0c. That patch renamed some of the reforging currencies.'
     ]],
     ['Maps you lose if you die once', [
       'Patriarch Halls, Matriarch Halls, Sealed Vault, Jade Isles, Sacred Reservoir, Derelict Mansion.'
@@ -277,6 +277,7 @@ const ENDGAME = {
     ['Cscoleslaw: Abyss and Delirium', 'https://www.youtube.com/watch?v=tbl85Tygfbs'],
     ['Ruetoo: Squire Knight', 'https://www.youtube.com/watch?v=syL5cxlIqXc'],
     ['GGG 1.0.0 patch notes', 'https://pathofexile2.com/community/post/683'],
+    ['1.0.0c patch notes (PatchBot copy)', 'https://patchbot.io/games/path-of-exile-2/articles/2746-100c-patch-notes'],
     ['1.0.1 patch notes (Maxroll copy)', 'https://maxroll.gg/poe2/news/path-of-exile-2s-1-0-1-patch-notes-buff-traps-swords-daggers'],
     ['cArn_: Atlas progression', 'https://www.youtube.com/watch?v=-0t1IxGOc60'],
     ['cArn_: how to stop dying', 'https://www.youtube.com/watch?v=rtsk5lHnR30'],
