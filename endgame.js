@@ -214,7 +214,7 @@ const ENDGAME = {
   combo: ['Your farm: Abyss with Delirium', 'T15, both trees full', 'Three tablets on normal maps, with no cities and no 200% fog to build up. An everyday map costs about 5 Chaos and pays about 2 Divines. Half of them drop no raw Divine, so judge it over 20 maps.', [
     ['Everyday', 'Two {abyss} Abyss tablets and one {delirium} Delirium, with Doryani.'],
     ['In the map', 'Start the mirror and clear every Abyss on your way to the boss. End the fog after it dies.'],
-    ['Depths', 'Never skip them. In Cscoleslaw\'s 71-map test, all four Omens of Light came from there. At the end, let the last rares clone themselves before you kill them, because every clone drops its own loot. This needs Ulaman.'],
+    ['Depths', 'Never skip them. In Cscoleslaw\'s 71-map test, all four Omens of Light came from there. At the end, let the last rares clone themselves before you kill them, because every clone drops its own loot. This needs Ulaman, which is Redviles\' choice. Cscoleslaw\'s test used Amanamu, so its numbers come without the clones.'],
     ['Cleansed', 'Three {abyss} Abyss tablets with Jado, on the maps around a Corrupted Nexus you cleansed. About 3 Divines of loot a map for half a Divine of cost, with a Fracturing Orb every two or three maps.'],
     ['Mirrors', 'A Grand Mirror is a bonus here. Run its maps while they feel easy and leave the rest.'],
     ['Mistake', 'Paying for a second Delirium tablet. Cscoleslaw tried it and did not find the extra splinters worth the price.']
@@ -226,7 +226,7 @@ const ENDGAME = {
     ['abyss', 'Abyss, Cleansed', 'must have Rare Monsters and Monster Rarity. Then Depths, Abyssal Modifiers, four additional Abysses. <b>Too expensive?</b> Rare Monsters with Depths.'],
     ['delirium', 'Delirium', 'must have 15 to 30% increased Stack size of Simulacrum Splinters. Then Rare Monsters, Fracturing Mirrors, Unique Bosses. <b>Too expensive?</b> Run a third Abyss tablet with Depths.']
   ], [
-    ['Skip', 'Don\'t pay extra for 1 additional random Modifier or 1 additional Rogue Exile. Redviles counts both as extras, so take them when they come cheap. Effectiveness for each closed Pit already comes from your Abyss tree.'],
+    ['Don\'t overpay', '1 additional random Modifier and 1 additional Rogue Exile. Redviles counts both as extras, so take them when they come cheap. Ignore Effectiveness for each closed Pit, because your Abyss tree already gives it.'],
     ['Search', '<span role="status">Click one to copy it.</span><div class="find"><button type="button" class="copy" aria-describedby="find1">"s ta" "o l"</button> <span id="find1">Abyss with Depths</span></div><div class="find"><button type="button" class="copy" aria-describedby="find2">"s ta" "o l" "r of ra"</button> <span id="find2">Abyss with Depths and Rare Monsters</span></div><div class="find"><button type="button" class="copy" aria-describedby="find3">"s ta" "r of ra" "r rar"</button> <span id="find3">Abyss for Cleansed areas</span></div><div class="find"><button type="button" class="copy" aria-describedby="find4">"m ta" splinter</button> <span id="find4">Delirium with splinters</span></div>'],
     ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
   ]],
