@@ -214,31 +214,31 @@ const ENDGAME = {
   combo: ['Your farm: Abyss with Delirium', 'T15, both trees full', 'Three tablets on normal maps, with no cities and no 200% fog to build up. An everyday map costs about 5 Chaos and pays about 2 Divines. Half of them drop no raw Divine, so judge it over 20 maps.', [
     ['Everyday', 'Two {abyss} Abyss tablets and one {delirium} Delirium, with Doryani.'],
     ['In the map', 'Start the mirror and clear every Abyss on your way to the boss. End the fog after it dies.'],
-    ['Depths', 'Never skip them. All four Omens of Light in the 71 maps came from there. At the end, let the last rares clone themselves before you kill them, because every clone drops its own loot. This needs Ulaman.'],
+    ['Depths', 'Never skip them. In Cscoleslaw\'s 71-map test, all four Omens of Light came from there. At the end, let the last rares clone themselves before you kill them, because every clone drops its own loot. This needs Ulaman.'],
     ['Cleansed', 'Three {abyss} Abyss tablets with Jado, on the maps around a Corrupted Nexus you cleansed. About 3 Divines of loot a map for half a Divine of cost, with a Fracturing Orb every two or three maps.'],
     ['Mirrors', 'A Grand Mirror is a bonus here. Run its maps while they feel easy and leave the rest.'],
-    ['Mistake', 'Paying for a second Delirium tablet. The extra splinters did not cover it.']
+    ['Mistake', 'Paying for a second Delirium tablet. Cscoleslaw tried it and did not find the extra splinters worth the price.']
   ]],
 
   // What to buy for that farm: [name, when, intro, [[icon, tablet, text]], [[label, text]]]. Modifier wording and numbers are PoE2DB's.
-  shop: ['Tablet shopping list', 'Before you buy or craft', 'A tablet lasts ten maps, so paying 1 Divine more has to earn you 0.1 Divine more in every map. The everyday setup was tested on tablets of about 15 Chaos.', [
+  shop: ['Tablet shopping list', 'Before you buy or craft', 'A tablet lasts ten maps, so paying 1 Divine more has to earn you 0.1 Divine more in every map. The everyday test spent about 5 Chaos a map in total, so its tablets cannot have averaged much more than 15 Chaos.', [
     ['abyss', 'Abyss, everyday', 'must have 10 to 20% increased chance to lead to an Abyssal Depths. Then, in this order: Rare Monsters, Monster Rarity, Abyssal Modifiers, four additional Abysses. <b>Too expensive?</b> Depths with Rare Monsters and nothing else, then Depths with a lower roll.'],
     ['abyss', 'Abyss, Cleansed', 'must have Rare Monsters and Monster Rarity. Then Depths, Abyssal Modifiers, four additional Abysses. <b>Too expensive?</b> Rare Monsters with Depths.'],
     ['delirium', 'Delirium', 'must have 15 to 30% increased Stack size of Simulacrum Splinters. Then Rare Monsters, Fracturing Mirrors, Unique Bosses. <b>Too expensive?</b> Run a third Abyss tablet with Depths.']
   ], [
-    ['Skip', '1 additional random Modifier and 1 additional Rogue Exile, because you pay for them and this farm does not need them. Effectiveness for each closed Pit, because your Abyss tree already gives it.'],
-    ['Search', '<span role="status">Click one to copy it.</span><br><button type="button" class="copy">"s ta" "o l"</button> Abyss with Depths<br><button type="button" class="copy">"s ta" "o l" "r of ra"</button> Abyss with Depths and Rare Monsters<br><button type="button" class="copy">"s ta" "r of ra" "r rar"</button> Abyss for Cleansed areas<br><button type="button" class="copy">"m ta" splinter</button> Delirium with splinters'],
+    ['Skip', 'Don\'t pay extra for 1 additional random Modifier or 1 additional Rogue Exile. Redviles counts both as extras, so take them when they come cheap. Effectiveness for each closed Pit already comes from your Abyss tree.'],
+    ['Search', '<span role="status">Click one to copy it.</span><div class="find"><button type="button" class="copy" aria-describedby="find1">"s ta" "o l"</button> <span id="find1">Abyss with Depths</span></div><div class="find"><button type="button" class="copy" aria-describedby="find2">"s ta" "o l" "r of ra"</button> <span id="find2">Abyss with Depths and Rare Monsters</span></div><div class="find"><button type="button" class="copy" aria-describedby="find3">"s ta" "r of ra" "r rar"</button> <span id="find3">Abyss for Cleansed areas</span></div><div class="find"><button type="button" class="copy" aria-describedby="find4">"m ta" splinter</button> <span id="find4">Delirium with splinters</span></div>'],
     ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
   ]],
 
   // Waystones for that farm: [name, when, intro, [[label, text]]]. The targets are Redviles'. The totals add up PoE2DB's bonus for each modifier.
-  // What is easy or bad for the Squire is worked out from Ruetoo's build: elemental crit damage, minions that never miss, Elemental Weakness as an aura.
+  // What is easy or bad for the Squire is worked out from Ruetoo's build: elemental crit damage, minions with full accuracy, Elemental Weakness as an aura.
   maps: ['Waystone modifiers', 'T15', 'Every modifier that makes a map harder also adds a bonus. Look at two totals: 30% or more Monster Rarity first, then 25% or more monster Effectiveness.', [
     ['Best six', 'Increased Monster Damage, more Monster Life, Extra Fire damage, Armoured, Enfeeble and Ignited Ground. Together that is 66% Monster Rarity and 47% Effectiveness.'],
-    ['Squire', 'Armoured, Evasive and Enfeeble barely matter to it. It deals elemental damage, it never misses, and the curse lands on you. Ignited Ground is free too if you are immune to ignite.'],
-    ['Skip', 'Reduced Extra Damage from Critical Hits, Monster Elemental Resistances and less effect of Curses, because they cut its damage. Reduced maximum Resistances and Break Armour, because they get you killed.'],
+    ['Skip', 'Reduced Extra Damage from Critical Hits, Monster Elemental Resistances and less effect of Curses, because they cut the Squire\'s damage. Reduced maximum Resistances, elemental Penetration, extra Chaos damage and Break Armour, because they get you killed.'],
+    ['Squire', 'Armoured, Evasive and Enfeeble should barely matter to it. It deals elemental damage, minions always have full accuracy, and the curse lands on you. Ignited Ground is free too if you are immune to ignite.'],
     ['Cheap', 'Any T15 with six modifiers, 30% Monster Rarity and nothing from the skip list.'],
-    ['Eight', 'Redviles runs eight modifiers. Start with six and go up when the Squire stops dying. It takes 15 seconds to come back.']
+    ['Eight', 'Redviles runs eight modifiers. Start with six and go up when the Squire stops dying. It takes 15 seconds to come back. At six you get one spare revive with Doryani\'s Stitch the Flesh and none with Jado.']
   ]],
 
   // [group, [tips]]
@@ -250,7 +250,7 @@ const ENDGAME = {
     ]],
     ['Waystones', [
       'Armour builds: skip elemental penetration, reduced maximum resistances and extra chaos damage. Those three kill you, but you can ignore most of the rest.',
-      'With six modifiers, one death ends the map. Stay at five while you still die a lot.',
+      'With six modifiers, one death ends the map unless you run Doryani with Stitch the Flesh. Until that is enough, stay at five and leave the farm for later.',
       'If you run out, Doryani sells waystones one tier below your best clear.'
     ]],
     ['Tablets', [
