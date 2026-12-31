@@ -12,8 +12,8 @@ Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who 
 
 | Page | What it covers |
 |---|---|
-| Campaign | Every zone in all six acts, with the passives, Spirit, resistances and life you can miss |
-| Endgame Route | The whole path in order: T1 maps, the Arbiter of Ash, T15, the Arbiter of Divinity, Sevira and your first 200% city |
+| Campaign | The zones in all six acts, with the passives, Spirit, resistances and other permanent rewards you can miss |
+| Endgame Route | The whole path in order: T1 maps, Abyss, the Arbiter of Ash, Delirium, T15, the Arbiter of Divinity, Sevira and your first 200% city |
 | Masters | Hilda, Doryani and Jado: who to use when, their quests and the options to take |
 | League Mechanics | The Abyss in Delirium fog setup, a tablet shopping list, both trees, and what to run when you are short on something |
 | Conquerors | The 1.0 league, from Varric to Sevira and the castle war |
@@ -23,8 +23,8 @@ Written for patch 1.0.1 and the Conquerors of Wraeclast league, for players who 
 
 ## Good to know
 
-- Click a zone to mark where you are. It stays in the header.
-- Playing an alt? "Alt: skip map pieces" hides the rewards you don't need again.
+- Click a zone to mark where you are. The Campaign page shows it at the top.
+- Playing an alt? "Alt: skip map pieces" hides the four map pieces in Act 4.
 - Every step has one checkbox. Other pages that mention it link to it.
 - Your ticks are saved in your browser only. Clearing site data deletes them, and they don't follow you to another device.
 
@@ -34,17 +34,17 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 
 | File | What's in it |
 |---|---|
-| `endgame.js` | All the text for the endgame pages |
-| `index.html` | The campaign data, layout and code |
-| `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic headings, Masters and their options use the file that matches their name |
+| `endgame.js` | The text for the endgame pages, except page names and a few headings |
+| `index.html` | The campaign data, page names, layout and code |
+| `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic headings, Masters and their options use the file that matches their name, so Mighty Prey uses `mighty-prey.webp` |
 
-- **Never rename or reuse a step id** (`g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
+- **Never rename or reuse a step id** (`a1`, `g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
 - **Changed `endgame.js`?** Raise the number after `endgame.js?v=` in `index.html`, or browsers may keep showing the old text.
 - **Publishing:** GitHub Pages serves the `master` branch, so merging a pull request puts it live.
 
 ## Sources
 
-The endgame sources are linked at the bottom of each endgame page. Campaign routes come from the PoE 2 Wiki: [Act 2](https://www.poe2wiki.net/wiki/Act_2), [Act 3](https://www.poe2wiki.net/wiki/Act_3) and the [1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0).
+The endgame sources are linked at the bottom of each endgame page. The route notes for Acts 2 and 3 come from the PoE 2 Wiki: [Act 2](https://www.poe2wiki.net/wiki/Act_2), [Act 3](https://www.poe2wiki.net/wiki/Act_3) and the [1.0.0 notes](https://www.poe2wiki.net/wiki/Version_1.0.0).
 
 This is an unofficial fan project, not affiliated with or endorsed by Grinding Gear Games.
 
