@@ -15,7 +15,7 @@ const ENDGAME = {
       ['g3', 'Kill Hilda\'s first Great Beast', 'Her camp is just south-west of where you start. Take Mighty Prey: 25% chance for a map boss to become Powerful, and those are what drop higher waystones.', 1],
       ['g4', 'Complete your first Precursor Tower', 'This makes the Fortress appear. It is your main quest from here on.', 1],
       ['g5', 'Clear the Ancient Gateway', 'Opens the Fortress maps. Only the ones with an icon give Atlas points. There are far more points than you need, so skip the hard ones.'],
-      ['g6', 'Atlas: waystone nodes, then essences and shrines', 'Take Pathkeepers and Atop the World once you run T6. Use essences to craft your first good gear. Shrines help if your build is weak. Pick up Eons of Domination and Eons of Contamination on the way, because Overseer and Irradiated tablets do not drop without them.'],
+      ['g6', 'Atlas: waystone nodes, then shrines, then essences', 'Shrines make the climb easier. Use essences to craft your first good gear. Take Pathkeepers and Atop the World once you run T6. Pick up Eons of Domination and Eons of Contamination on the way, because Overseer and Irradiated tablets do not drop without them.'],
       ['g7', 'Claim the Last Bastion and pick a faction', 'A few maps east of the Ziggurat. Do it early, because troops are produced by the hour. Details on the Conquerors page.']
     ]],
     ['Into the Fortress', 'T6 to T10', 'Put your highest waystones into Powerful boss maps. Use the junk ones to travel.', [
@@ -38,7 +38,7 @@ const ENDGAME = {
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
       ['g20', 'Patriarch Halls and Matriarch Halls', '{origin-spark} Origin Spark from one, {origin-cradle} Origin Cradle from the other. Do not sell them yet.'],
       ['g21', 'Kill the Arbiter of Divinity', 'Combine Spark and Cradle at the Precursor Reactor, then take the Core up the Origin Tower.', 1],
-      ['g22', 'Grab the free passive point', 'It is at the Site of the Chosen, at the foot of the Origin Tower. There are no monsters, and every character can take it. In Hardcore and SSF it may not be available yet.', 1],
+      ['g22', 'Grab the free passive point', 'It is at the Site of the Chosen, at the foot of the Origin Tower. Someone in your league has to sacrifice a level 100 character before you can take it. The league ladder shows if there is a Martyr of the First Edict yet.', 1],
       ['g23', 'Kill Sevira', 'Put the three {seviras-signet} Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Farming', 'T15+', 'Finish the Masters too, with Jado last.', [
@@ -114,21 +114,21 @@ const ENDGAME = {
         ['w2', 'Unlock his reforging bench', 'Summon him in the Mausoleum of the Praetor and beat the Sanguar Acolyte.'],
         ['w3', 'Do his mission in each new town', 'Ardura Caravan, Ziggurat Encampment, Kingsmarch, then The Hideaway. Open the treasury each time before you leave.']
       ]],
-      ['Build the army', 'First maps', 'Never take an even fight. Check who is winning on the <a href="https://exilesbase.com/poe2/castles" target="_blank" rel="noopener">live castle map</a> before you pick a side.', [
-        ['g7', 'Claim the Last Bastion and pick a faction', 'Pick whoever holds the most castles today. The armies are similar, but the item rarity bonus grows with every castle they hold.', 1],
+      ['Build the army', 'First maps', 'Keep the army small and good. Enemies on regular battlegrounds grow with it.', [
+        ['g7', 'Claim the Last Bastion and pick a faction', 'Your item rarity bonus grows with every castle your faction holds. You can switch later, but you rebuild from zero and wait 72 hours before the next switch. The Faction Panel, top left on the outer Atlas, lists the castles your side has.', 1],
         ['w4', 'Build for better troops, not faster hiring', 'The cheap route for each faction is in the table below.', 1],
-        ['w5', 'Empty the bastion every visit', 'About 10,000 gold per 1,000 power. Outposts on the Atlas charge 25,000 and never restock.'],
-        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more power and Elites 100% more, for one slot each. Slots are limited.']
+        ['w5', 'Replace your losses at the bastion', 'Most troops cost about 10 gold per point of power there. Outposts on the Atlas charge 25 and never restock. Keep spare troops for Sevira.'],
+        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more life and damage than the normal troop and Elites 100% more. You only have eight slots, so fill them with the best you can get.']
       ]],
       ['The Sovereign of Silas', 'Once your build is steady', 'Take three castles, then kill the boss. Do this once, whatever you farm.', [
         ['g17', 'Take the three Warlord castles', 'Rathmire, Lazarin and Morukoa, any order. In each one: kill the Warlord, open the vault, free the Commander, take the Signet.', 1],
-        ['w7', 'Put your three Commanders to work', 'They run maps for you while you play. Front slots melee, back slots ranged, add a spare waystone. They bring items, no gold or supplies.'],
-        ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. The troop battle before her is rough, so save up. Unlimited revives in softcore. Take the vault key and loot the vault before you leave.', 1]
+        ['w7', 'Put your three Commanders to work', 'They run maps for you while you play. Each one needs troops and a waystone, and tablets if you want. They bring items, no gold or supplies. Top up their troops, because they lose some in every battle.'],
+        ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. The battle before her is the one time to bring as many troops as you can. The boss fight has unlimited revives. Take the vault key and loot the vault before you leave.', 1]
       ]],
       ['After Sevira', 'T15+', 'Every castle your faction holds now gives 1% item rarity in all your maps, for the whole league. There are 100 castles. The steps below are optional.', [
-        ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher until Beckon Warlord shows up. Burning battlegrounds always give one. If you want one Warlord in particular, clear only that castle and leave the other two up. The beckon then has to bring that one back.'],
-        ['w9', 'Price check before you fight her again', 'A set of Signets often sells for more than her drops. If in doubt, sell.'],
-        ['w10', 'Attack a faction castle', 'Only if you like it. The big ones need hundreds of thousands of power, which is days of production.']
+        ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher. About half of them let you Beckon a Warlord, which reopens one of the three castles. Burning battlegrounds no longer guarantee it. If you want one Warlord in particular, clear only that castle and leave the other two up. The beckon then has to bring that one back.'],
+        ['w9', 'Price check before you fight her again', 'Only her Pale Sovereign\'s Demand jewel is a jackpot, and it is not guaranteed. BawLoch sells the Signets instead.'],
+        ['w10', 'Attack a faction castle', 'Only if you like it. You get the item rarity from your faction\'s castles even if you never take one yourself.']
       ]]
     ],
     tables: [
@@ -138,18 +138,17 @@ const ENDGAME = {
         ['Ezomyte', 'Barracks II, then III', '16,000']
       ]],
       ['What a battle costs', ['Waystone', 'Supplies'], [
-        ['T1', '750'], ['T5', '946'], ['T10', '1,639'], ['T13', '2,552'], ['T15', '3,529'], ['T16', '4,174']
+        ['T1', '750'], ['T15', 'about 3,500']
       ]]
     ],
     tips: [
-      'Bring 2.5 to 3 times the enemy\'s power. You lose far fewer troops that way.',
-      'Four melee in front, four ranged behind. If a unit shows a minus sign, move it.',
-      'Kill the archers yourself. Then stand between the enemy and your troops.',
-      'If a battle goes badly, leave or use the retry button. You get every troop back.',
-      'Use three troop types in large numbers, not ten types with a few of each.',
+      'BawLoch keeps the army at 3,000 to 4,000 power, because the enemy grows with it. If regular battlegrounds got too hard, run T1 waystones with the smallest army they allow until they drop again.',
+      'There are four lanes with two positions each. Put melee in front and ranged behind.',
+      'A gold arrow up is a good matchup and a red arrow down is a bad one. Swap lanes until you have more gold. Hedge Knights deal 100% more damage to undead, for example.',
+      'Fight next to your army and kill the archers yourself. Enemies far away from your troops take much less damage.',
+      'If your army dies, use the reattempt button. You start the battle again with every troop back.',
       'Troops that block ranged attacks take 75% less from arrows. Those go in front.',
-      'If you are low on supplies, look for War Supplies maps around the three castles. Item rarity on the waystone and tablets makes the chests bigger, rarity on your gear does not seem to.',
-      'Regular battlegrounds scale to your army. Drop to a T1 waystone when they get too hard.'
+      'If you are low on supplies, run T15 waystones with six modifiers and as many tablets as fit. War Supplies maps have three supply chests.'
     ]
   },
 
@@ -172,11 +171,11 @@ const ENDGAME = {
       ['Setup', 'See your farm at the top. Clear the whole Depths, open every coffer, and let the last rares clone themselves before you kill them.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
-      ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
+      ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. Rings, amulets, belts and currency each have their own branch.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Points', 'Stronghold maps, then 3 for every Xesht kill after the first.'],
-      ['Setup', '{breach} Breach tablets with increased hiveblood, any six-modifier map.'],
-      ['Mistake', 'Farming for an Absent Amulet. They are far rarer than last league.']
+      ['Setup', '{breach} Breach tablets with increased hiveblood, on any map with six modifiers.'],
+      ['Mistake', 'Farming for an Absent Amulet. Redviles counts them as ten times rarer than last league.']
     ]],
     ['h7', 'Tangmazu dead', 'Delirium', 'Second tree, T11 or higher', 'Run it for your amulet anoint and for jewels. A decent jewel with an Emotion modifier lasts you a long time. Start this once you clear maps fast.', [
       ['Start', 'Withered Willow, south-west. Clear the seven-wave Simulacrum for the Raven\'s Reflection.'],
@@ -185,27 +184,26 @@ const ENDGAME = {
       ['Tree', 'Recurring Nightmares: take the four extra maps in the fog. Most small passives give 5% more Grand Mirror chance.'],
       ['Setup', 'One {delirium} Delirium tablet next to two {abyss} Abyss ones. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
-    ['h3', 'The Aberration dead', 'Expedition', 'For runes and currency', 'It pays steady raw currency, but it takes a lot of time and does not fix your gear early on. It works without tablets, so you can run it on a poor character.', [
-      ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
-      ['Pays', 'Raw currency, runes and logbooks you can sell.'],
-      ['Points', 'The quest logbooks, then 6 for every Aberration kill.'],
-      ['Later', 'Grand Expeditions need T6 or higher, pay a lot and are some of the hardest maps in the game.'],
-      ['Watch for', 'The Remnant rune that stops you leeching. It is not highlighted. If your build relies on leech, do not let it spread.'],
-      ['Mistake', 'Spending farmed logbooks before the four quest bosses are dead. They fill most of the Expedition tree.']
+    ['h3', 'The Aberration dead', 'Expedition', 'For runes and currency', 'It pays in currency and runes, but it does not fix your gear early on.', [
+      ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the quest logbooks first. The Dangerous Boss in each area drops the next one.'],
+      ['Pays', 'Currency, runes and logbooks. The Remnants give the best loot, and the ones with more runes are better.'],
+      ['Points', '6 for every Aberration kill. The other pinnacle bosses went down to 3 in 1.0.'],
+      ['Later', 'Grand Expeditions need T6 or higher and give you 15 explosives. If no Remnant is worth it, set off one explosive and leave.'],
+      ['Watch for', 'The Bloodletting Rune. You cannot leech life from its monsters, and their hits cause Corrupted Blood.']
     ]],
-    ['h6', 'The Bodach dead', 'Ritual', 'For one specific unique', 'Ritual pays badly if you only run it now and then. If your build cannot start without one specific unique, do this before Delirium.', [
+    ['h6', 'The Bodach dead', 'Ritual', 'For one specific unique', 'It mostly gives uniques and omens. If your build cannot start without one specific unique, do this before Delirium.', [
       ['Start', 'Caer Tarth, west. Save up Tribute for An Audience with the King.'],
-      ['Pays', 'Uniques and omens only.'],
+      ['Pays', 'Uniques and omens. The Rite of the Nameless adds currency.'],
       ['Points', 'Maps around Caer Tarth, then 3 for every Bodach kill.'],
       ['Setup', 'Keep 1,000 to 1,500 Tribute after your last reroll, so you can defer something expensive. It comes back cheaper.'],
-      ['Mistake', 'Walking into the five-map Rite undergeared. The last fight has five map bosses in it at once.']
+      ['Mistake', 'Spending Tribute on small items on the first pages. You need it for rerolls.']
     ]],
-    ['h8', 'Atziri dead', 'Vaal Temple', 'For a cheap T15 farm', 'Quick Atziri runs cost almost nothing and pay well. Skip the giant layouts, because they take days.', [
+    ['h8', 'Atziri dead', 'Vaal Temple', 'For a cheap T15 farm', 'Atziri runs cost almost nothing and pay well. You can reach her about every second temple.', [
       ['Start', 'Lira Vaal, north-east. Every map there has crystals.'],
       ['Setup', 'Jado and T15 maps. The temple must be area level 75 or higher when the Architect dies. Take the Royal Access Chamber, then connect it to Atziri on the next run.'],
       ['Pays', 'Double corruption, temple currency and the odd huge drop.'],
       ['Points', 'Maps around Lira Vaal, then 3 for every Atziri kill. The tree takes 36.'],
-      ['Mistake', 'Chasing the permanent buffs. You lose them when you die.']
+      ['Mistake', 'Killing the Architect while you still build the path to Atziri. That collapses about 30% of the temple instead of 10%.']
     ]]
   ],
 
@@ -279,23 +277,27 @@ const ENDGAME = {
     ['Cscoleslaw: Abyss and Delirium', 'https://www.youtube.com/watch?v=tbl85Tygfbs'],
     ['Ruetoo: Squire Knight', 'https://www.youtube.com/watch?v=syL5cxlIqXc'],
     ['GGG 1.0.0 patch notes', 'https://pathofexile2.com/community/post/683'],
+    ['1.0.1 patch notes (Maxroll copy)', 'https://maxroll.gg/poe2/news/path-of-exile-2s-1-0-1-patch-notes-buff-traps-swords-daggers'],
     ['cArn_: Atlas progression', 'https://www.youtube.com/watch?v=-0t1IxGOc60'],
     ['cArn_: how to stop dying', 'https://www.youtube.com/watch?v=rtsk5lHnR30'],
     ['Fubgun: Atlas and tree guide', 'https://www.youtube.com/watch?v=bWgTECplAQQ'],
-    ['Exiles Base: 17 farms compared', 'https://exilesbase.com/blog/poe2-farming-strategies-1-0'],
-    ['Exiles Base: every passive point', 'https://exilesbase.com/blog/poe2-all-passive-points'],
-    ['Exiles Base: army and castles', 'https://exilesbase.com/blog/poe2-conquerors-army-and-castles'],
-    ['AllThingsHow: Sevira', 'https://allthings.how/path-of-exile-2-sevira/'],
-    ['mmojugg: league quest walkthrough', 'https://www.mmojugg.com/news/poe2-conquerors-of-wraeclast-guide.html'],
-    ['Domistae: endgame guide', 'https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html'],
+    ['Mobalytics: Conquerors of Wraeclast (Lolcohol)', 'https://mobalytics.gg/poe-2/profile/lolcohol/guides/conquerors-of-wraeclast-guide'],
+    ['Maxroll: Conquerors of Wraeclast (Zen_M)', 'https://maxroll.gg/poe2/resources/conquerors-of-wraeclast-overview'],
+    ['PoE2DB: league quest and Sevira', 'https://poe2db.tw/us/The_Sovereign_of_Silas'],
+    ['PoE2DB: troops and buildings', 'https://poe2db.tw/us/Conquerors_of_Wraeclast'],
+    ['PoE2DB: Atlas trees', 'https://poe2db.tw/us/atlas-skill-tree/'],
+    ['PoE2DB: Bloodletting Rune', 'https://poe2db.tw/us/Bloodletting_Rune'],
+    ['Maxroll: the Martyr\'s passive point (ZiggyD)', 'https://maxroll.gg/poe2/getting-started/how-to-get-the-martyr-passive-point'],
     ['Maxroll: Atlas tips (Zizaran)', 'https://maxroll.gg/poe2/getting-started/atlas-tips-and-tricks'],
     ['Maxroll: Abyss chest farming (BawLoch)', 'https://maxroll.gg/poe2/currency/abyssal-chest-farming'],
     ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
     ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
-    ['Exiles Base: tablet crafting (BawLoch)', 'https://exilesbase.com/blog/poe2-tablet-farm-1-0'],
+    ['Maxroll: tablet crafting (BawLoch)', 'https://maxroll.gg/poe2/currency/tablet-farming-strategy'],
     ['PoE2DB: tablet modifiers', 'https://poe2db.tw/us/Tablet'],
     ['PoE2DB: waystone modifiers', 'https://poe2db.tw/us/Waystones'],
     ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
+    ['Maxroll: Breach (Milkybk_)', 'https://maxroll.gg/poe2/resources/breach'],
+    ['Maxroll: Expedition (Cptn Garbage)', 'https://maxroll.gg/poe2/resources/expedition'],
     ['Maxroll: Ritual (aer0)', 'https://maxroll.gg/poe2/resources/ritual'],
     ['Maxroll: Trials of Ascendancy', 'https://maxroll.gg/poe2/getting-started/trials-of-ascendancy']
   ]
