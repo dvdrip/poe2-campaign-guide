@@ -38,7 +38,7 @@ const ENDGAME = {
       ['g19', 'Fourth Ascendancy: kill Zarokh', 'Level 75+ Djinn Barya, four floors. Bring 30% movement speed boots and honour resistance relics.', 1],
       ['g20', 'Patriarch Halls and Matriarch Halls', '{origin-spark} Origin Spark from one, {origin-cradle} Origin Cradle from the other. Do not sell them yet.'],
       ['g21', 'Kill the Arbiter of Divinity', 'Combine Spark and Cradle at the Precursor Reactor, then take the Core up the Origin Tower.', 1],
-      ['g22', 'Grab the free passive point', 'It is at the Site of the Chosen, at the foot of the Origin Tower. A level 100 player gave up their character for it, so everyone in Softcore Trade can take it. Hardcore and SSF each need their own, so it may not be there yet.', 1],
+      ['g22', 'Grab the free passive point', 'It is at the Site of the Chosen, at the foot of the Origin Tower. Someone in your league has to sacrifice a level 100 character before you can take it. The league ladder shows if there is a Martyr of the First Edict yet.', 1],
       ['g23', 'Kill Sevira', 'Put the three {seviras-signet} Signets in the Sanguar Sanctuary. Loot the vault before you leave. After this, each castle your faction holds adds 1% item rarity to your maps.', 1]
     ]],
     ['Farming', 'T15+', 'Finish the Masters too, with Jado last.', [
@@ -117,13 +117,13 @@ const ENDGAME = {
       ['Build the army', 'First maps', 'Keep the army small and good. Enemies on regular battlegrounds grow with it.', [
         ['g7', 'Claim the Last Bastion and pick a faction', 'Your item rarity bonus grows with every castle your faction holds. You can switch later, but you rebuild from zero and wait 72 hours before the next switch. The Faction Panel, top left on the outer Atlas, lists the castles your side has.', 1],
         ['w4', 'Build for better troops, not faster hiring', 'The cheap route for each faction is in the table below.', 1],
-        ['w5', 'Empty the bastion every visit', 'Most troops cost about 10 gold per point of power there. Outposts on the Atlas charge 25 and never restock.'],
-        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more power than the normal troop and Elites 100% more. You only have eight slots, so fill them with the best you can get.']
+        ['w5', 'Replace your losses at the bastion', 'Most troops cost about 10 gold per point of power there. Outposts on the Atlas charge 25 and never restock. Keep spare troops for Sevira.'],
+        ['w6', 'Buy Veterans and Elites at outposts', 'Veterans have 50% more life and damage than the normal troop and Elites 100% more. You only have eight slots, so fill them with the best you can get.']
       ]],
       ['The Sovereign of Silas', 'Once your build is steady', 'Take three castles, then kill the boss. Do this once, whatever you farm.', [
         ['g17', 'Take the three Warlord castles', 'Rathmire, Lazarin and Morukoa, any order. In each one: kill the Warlord, open the vault, free the Commander, take the Signet.', 1],
         ['w7', 'Put your three Commanders to work', 'They run maps for you while you play. Each one needs troops and a waystone, and tablets if you want. They bring items, no gold or supplies. Top up their troops, because they lose some in every battle.'],
-        ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. Bring as many troops as you can to the battle before her. The boss fight has unlimited revives. Take the vault key and loot the vault before you leave.', 1]
+        ['g23', 'Kill Sevira', 'Sanguar Sanctuary, area level 80. The battle before her is the one time to bring as many troops as you can. The boss fight has unlimited revives. Take the vault key and loot the vault before you leave.', 1]
       ]],
       ['After Sevira', 'T15+', 'Every castle your faction holds now gives 1% item rarity in all your maps, for the whole league. There are 100 castles. The steps below are optional.', [
         ['w8', 'Farm a set of Signets', 'Win battles on T15 or higher. About half of them let you Beckon a Warlord, which reopens one of the three castles. Burning battlegrounds no longer guarantee it. If you want one Warlord in particular, clear only that castle and leave the other two up. The beckon then has to bring that one back.'],
@@ -174,7 +174,7 @@ const ENDGAME = {
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. Rings, amulets, belts and currency each have their own branch.'],
       ['Pays', 'Jewellery early, catalysts later. Good experience too.'],
       ['Points', 'Stronghold maps, then 3 for every Xesht kill after the first.'],
-      ['Setup', '{breach} Breach tablets with increased hiveblood, on any map.'],
+      ['Setup', '{breach} Breach tablets with increased hiveblood, on any map with six modifiers.'],
       ['Mistake', 'Farming for an Absent Amulet. Redviles counts them as ten times rarer than last league.']
     ]],
     ['h7', 'Tangmazu dead', 'Delirium', 'Second tree, T11 or higher', 'Run it for your amulet anoint and for jewels. A decent jewel with an Emotion modifier lasts you a long time. Start this once you clear maps fast.', [
@@ -287,7 +287,7 @@ const ENDGAME = {
     ['PoE2DB: troops and buildings', 'https://poe2db.tw/us/Conquerors_of_Wraeclast'],
     ['PoE2DB: Atlas trees', 'https://poe2db.tw/us/atlas-skill-tree/'],
     ['PoE2DB: Bloodletting Rune', 'https://poe2db.tw/us/Bloodletting_Rune'],
-    ['GameRiv: the free passive point', 'https://gameriv.com/path-of-exile-2-first-level-100-martyr-free-passive-point/'],
+    ['Maxroll: the Martyr\'s passive point (ZiggyD)', 'https://maxroll.gg/poe2/getting-started/how-to-get-the-martyr-passive-point'],
     ['Maxroll: Atlas tips (Zizaran)', 'https://maxroll.gg/poe2/getting-started/atlas-tips-and-tricks'],
     ['Maxroll: Abyss chest farming (BawLoch)', 'https://maxroll.gg/poe2/currency/abyssal-chest-farming'],
     ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
