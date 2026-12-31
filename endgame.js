@@ -1,11 +1,12 @@
 // Endgame guide content. Edit the text here; index.html only draws it.
 // Ids are saved in the browser, so never rename one: players would lose ticks.
 // g3, g7, g16, g17, g23, h4 and h7 are also mentioned on Masters, Conquerors or League Mechanics. The checkbox is only on the Endgame Route, the others link to it.
-// g2, g18, g25 and g27 were used in an earlier version. Do not use them again.
-// Written for one farm: Abyss and Delirium with one Irradiated tablet. Other mechanics only matter when something is missing.
+// g2, g18, g25, g27, g31 and g32 were used in an earlier version. Do not use them again.
+// Written for one farm: Abyss with Delirium, three tablets, no city maps, played on a Squire Knight. Other mechanics only matter when something is missing.
+// Farm numbers come from the creator's own spreadsheet or video, not from articles about them.
 // Written for players who know the game: order, thresholds, what pays and what 1.0 changed. No basics.
 const ENDGAME = {
-  updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 29 December 2026',
+  updated: 'Written for patch 1.0.1 (Conquerors of Wraeclast), 31 December 2026',
 
   // [phase title, when, intro, [[id, what to do, how / why, important?]]]
   route: [
@@ -45,27 +46,27 @@ const ENDGAME = {
       ['h4', 'Kill the Vessel of Kulemak', 'Tasgul and Vandroth drop {kulemaks-invitation} Kulemak\'s Invitation in the Abyssal Depths. Take it to the Well of Souls.', 1],
       ['h7', 'Kill Tangmazu', 'Put the {ravens-reflection} Raven\'s Reflection in the mirror at the Withered Willow. Every try uses one up.', 1],
       ['g28', 'Atlas: fill the Abyss and Delirium trees', '35 points for Abyss, 31 for Delirium. More Vessel and Tangmazu kills give the last ones. Leave every other league tree empty.', 1],
-      ['g31', 'Bookmark three or four cities', 'Pick them before a Grand Mirror shows up.'],
       ['g26', 'Find the three Citadels', 'Travel in a straight line and finish every tower you pass. Towers reveal the beams that mark Citadels. Each one drops a different Crisis Fragment: {ancient-crisis-fragment} Ancient, {faded-crisis-fragment} Faded or {weathered-crisis-fragment} Weathered. All three open another Arbiter of Ash.'],
-      ['g32', 'Run a city in 200% fog', 'One Delirium, one Abyss and one Irradiated tablet in every map until a Grand Mirror appears. <button type="button" data-open="mechanics">See the setup</button>', 1]
+      ['g33', 'Set up your everyday farm', 'Two Abyss tablets and one Delirium, with Doryani. <button type="button" data-open="mechanics">See the setup</button>', 1],
+      ['g34', 'Farm the maps around a Nexus you cleansed', 'Three Abyss tablets with Jado. Cleansed monsters drop Fracturing Orbs, so save these maps for this setup.']
     ]]
   ],
 
   mastersIntro: [
     'Only one Master works at a time. Swapping is free, so change before every map if you like.',
     'Each step of a Master\'s quest gives a point and opens the next row of options. A finished board has four active.',
-    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Hilda for three different tablets, and Jado for cities or three of the same.'
+    'Quest order: Hilda first, one point in Doryani when you pass a Nexus, Jado last. Then Doryani for everyday maps and Jado for Cleansed areas.'
   ],
 
   // [name, when, why, [[label, text]], [[option, what it does]], [[id, step, how, important?]]]
   masters: [
     ['Hilda', 'First', 'Use her for your first maps. She makes more map bosses Powerful, and those drop higher waystones.', [
       ['Where', 'Her campsite, just south-west of where you start.'],
-      ['Use her', 'Going up tiers, then your Delirium, Abyss and Irradiated maps.']
+      ['Use her', 'Going up tiers.']
     ], [
       ['Mighty Prey', '25% chance for map bosses to become Powerful. Take this first.'],
       ['Breeding Season', '15% more rare monsters, with more modifiers on them.'],
-      ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map, so 24% with your three.'],
+      ['Ancient Inscriptions', 'tablets are 8% stronger for each different type in the map, so 16% with Abyss and Delirium.'],
       ['Claimed Territories', '45% chance that Overlord\'s Influence and Overlord\'s Domain add twice as much to maps with a Powerful boss. Pick Rogue Exiles in Overlord\'s Domain, because exiles can turn Lichborn on an Abyss.']
     ], [
       ['g3', 'First Great Beast', 'Do this right after your first map.', 1],
@@ -73,12 +74,14 @@ const ENDGAME = {
       ['n2', 'Third Great Beast', 'Needs T10.'],
       ['n3', 'Fourth Great Beast', 'Needs T15. That finishes her board.']
     ]],
-    ['Doryani', 'One point early, the rest later', 'Switch to him if you keep dying.', [
+    ['Doryani', 'One point early, the rest later', 'Your Master for everyday farming, and the one to switch to if you keep dying.', [
       ['Where', 'Corrupted Nexuses, in the red, root-covered parts of the Atlas.'],
-      ['Use him', 'Hard maps, bosses, hunting Citadels.']
+      ['Use him', 'Everyday farming with the first four options below. Swap in the last two for Citadels and bosses.']
     ], [
       ['Stitch the Flesh', 'one extra revive in every map, up to six in total. Take this first.'],
+      ['Evolutionary Pressure', 'each modifier on the map adds 2% monster Effectiveness, 1% item rarity and a 3% better chance of modifiers on rares.'],
       ['Improved Calibration', 'prefixes or suffixes on your waystones are 25% stronger.'],
+      ['Disengaged Safeties', 'your maps are always irradiated, so you do not need an Irradiated tablet.'],
       ['Hidden Patterns', '10% chance to open nearby maps when you finish one.'],
       ['Head of the Snake', '25% chance of an extra unique from pinnacle bosses, but no revives in those fights.']
     ], [
@@ -88,9 +91,9 @@ const ENDGAME = {
     ]],
     ['Jado', 'Last', 'Most of his options give more loot. His quest has four maps, and you lose a map if you die in it once.', [
       ['Where', 'The Sealed Vault, near where you start.'],
-      ['Use him', 'Cities in the fog, once his board is done.']
+      ['Use him', 'Cleansed areas with three Abyss tablets.']
     ], [
-      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. With four tablets in a city, all of them are 25% weaker, and on average this gives you most of that back. Needs the Arbiter of Divinity dead.'],
+      ['Partial Translations', 'tablet modifiers are 0 to 40% stronger, rolled per map. This is why he goes with Cleansed areas, where the tablets matter most. Needs the Arbiter of Divinity dead.'],
       ['In The Wrong Hands', 'Powerful Map Bosses drop one more unique.'],
       ['Trove Seekers', 'double the rare chests, and strongboxes are unique more often.'],
       ['Keen Appraisal', '50% more Exceptional Items.'],
@@ -166,7 +169,7 @@ const ENDGAME = {
       ['Pays', 'Omens, Desecrated Bones and raw Divines.'],
       ['Points', 'Maps along the cracks, then 3 for every Vessel kill after the first. The tree takes 35.'],
       ['Tree', 'Balance of Power: Ulaman, for more coffers and cloned rares. Vile Treasures: Omens. Lord of the Pit: effectiveness for each closed pit.'],
-      ['Setup', 'Before the fog: three {abyss} Abyss tablets with increased Abyssal Depths. Same type, so Jado instead of Hilda. Clear the whole Depths and open every coffer.']
+      ['Setup', 'See your farm at the top. Clear the whole Depths, open every coffer, and let the last rares clone themselves before you kill them.']
     ]],
     ['h5', 'Xesht dead', 'Breach', 'For resists and jewellery', 'The Genesis Tree makes amulets and belts you cannot get anywhere else, plus catalysts to finish your jewellery. Come here if your resists are a mess.', [
       ['Start', 'Monastery of the Keepers, south. Feed hiveblood and Wombgifts to the Genesis Tree. You can respec it for free.'],
@@ -180,7 +183,7 @@ const ENDGAME = {
       ['Pays', 'Amulet anoints, jewel crafting and splinters.'],
       ['Points', 'One per questline map, then more for every Tangmazu kill. The tree takes 31.'],
       ['Tree', 'Recurring Nightmares: take the four extra maps in the fog. Most small passives give 5% more Grand Mirror chance.'],
-      ['Setup', 'One {delirium} Delirium tablet, next to the {abyss} Abyss and the {irradiated} Irradiated one. Hit the rewards on your way to the boss, end the fog after it dies.']
+      ['Setup', 'One {delirium} Delirium tablet next to two {abyss} Abyss ones. Hit the rewards on your way to the boss, end the fog after it dies.']
     ]],
     ['h3', 'The Aberration dead', 'Expedition', 'For runes and currency', 'It pays steady raw currency, but it takes a lot of time and does not fix your gear early on. It works without tablets, so you can run it on a poor character.', [
       ['Start', 'Go to the Ruins of Kingsmarch, south-east. Do the four quest logbooks in order: Makoru, Vorana, Uhtred, Olroth.'],
@@ -207,27 +210,35 @@ const ENDGAME = {
   ],
 
   // The farm this guide is built for: [name, when, why, [[label, text]]]. No checkbox.
-  combo: ['Your farm: Abyss in Delirium fog', 'T15, both trees full', 'A 200% map costs 1 to 2 Divines to set up and one death loses most of it. You are ready when a normal Abyss map takes you three to five minutes and rares die in a hit or two.', [
-    ['Every map', 'One {delirium} Delirium, one {abyss} Abyss and one {irradiated} Irradiated tablet, with Hilda. Kill the boss in the fog for a chance at a Grand Mirror nearby.'],
-    ['Mirror', 'Kill the map boss and its reflection, then drop the fog next to a city. Run two or three maps outside the city first to push it towards 200%, and take the free Simulacrum that opens at 100%.'],
-    ['City', 'Unforeseen Consequences, two {abyss} Abyss and one {irradiated} Irradiated tablet, with Jado, on T15 waystones with eight modifiers. The fourth slot needs History of the Precursors.'],
-    ['Tablets', 'What to look for is in the list below. One Irradiated is enough: a second does not irradiate the map again.'],
-    ['Exiles', 'Let rogue exiles die on an Abyss. They can turn Lichborn and drop Heart of the Well. Price the ones with four or five modifiers before you reveal them.'],
-    ['If you keep dying', 'Doryani instead of Jado, with a third {abyss} Abyss tablet in place of the {irradiated} Irradiated one. Stitch the Flesh gives you another revive.'],
-    ['Mistake', 'Rushing the city. Monsters last about three times as long at 200%, so pull a few rares at a time.']
+  // Everyday setup and loot: Cscoleslaw's 71-map log. Cleansed setup, loot and the clone tip: Redviles' sheet. Links are in sources.
+  combo: ['Your farm: Abyss with Delirium', 'T15, both trees full', 'Three tablets on normal maps, with no cities and no 200% fog to build up. An everyday map costs about 5 Chaos and pays about 2 Divines. Half of them drop no raw Divine, so judge it over 20 maps.', [
+    ['Everyday', 'Two {abyss} Abyss tablets and one {delirium} Delirium, with Doryani.'],
+    ['In the map', 'Start the mirror and clear every Abyss on your way to the boss. End the fog after it dies.'],
+    ['Depths', 'Never skip them. All four Omens of Light in the 71 maps came from there. At the end, let the last rares clone themselves before you kill them, because every clone drops its own loot. This needs Ulaman.'],
+    ['Cleansed', 'Three {abyss} Abyss tablets with Jado, on the maps around a Corrupted Nexus you cleansed. About 3 Divines of loot a map for half a Divine of cost, with a Fracturing Orb every two or three maps.'],
+    ['Mirrors', 'A Grand Mirror is a bonus here. Run its maps while they feel easy and leave the rest.'],
+    ['Mistake', 'Paying for a second Delirium tablet. The extra splinters did not cover it.']
   ]],
 
   // What to buy for that farm: [name, when, intro, [[icon, tablet, text]], [[label, text]]]. Modifier wording and numbers are PoE2DB's.
-  shop: ['Tablet shopping list', 'Before you buy or craft', 'With the core tree full, a tablet holds four modifiers. Aim for three good ones.', [
-    ['abyss', 'Abyss, before the fog', 'You run three here. Each one needs the 10 to 20% increased chance to lead to an Abyssal Depths, because the omens are down there.'],
-    ['abyss', 'Abyss, with Delirium', '1 additional random Modifier. The expensive ones also have 2 to 3 additional Rare Monsters from Abysses, about 2 Divines each on 26 December.'],
-    ['irradiated', 'Irradiated', '1 additional random Modifier. In cities, 1 additional Rogue Exile is good too, because exiles can turn Lichborn.'],
-    ['delirium', 'Delirium', 'Buy a cheap one. No modifier on it raises your Grand Mirror chance. If the fog runs out before you reach the boss, look for fog that lasts longer or dissipates slower.']
+  shop: ['Tablet shopping list', 'Before you buy or craft', 'A tablet lasts ten maps, so paying 1 Divine more has to earn you 0.1 Divine more in every map. The everyday setup was tested on tablets of about 15 Chaos.', [
+    ['abyss', 'Abyss, everyday', 'must have 10 to 20% increased chance to lead to an Abyssal Depths. Then, in this order: Rare Monsters, Monster Rarity, Abyssal Modifiers, four additional Abysses. <b>Too expensive?</b> Depths with Rare Monsters and nothing else, then Depths with a lower roll.'],
+    ['abyss', 'Abyss, Cleansed', 'must have Rare Monsters and Monster Rarity. Then Depths, Abyssal Modifiers, four additional Abysses. <b>Too expensive?</b> Rare Monsters with Depths.'],
+    ['delirium', 'Delirium', 'must have 15 to 30% increased Stack size of Simulacrum Splinters. Then Rare Monsters, Fracturing Mirrors, Unique Bosses. <b>Too expensive?</b> Run a third Abyss tablet with Depths.']
   ], [
-    ['All tablets', 'Increased number of Rare Monsters first. Then Pack Size, Monster Rarity, Rarity of Items and monster Effectiveness.'],
-    ['Skip', 'Gold, Experience, Magic Monsters, Rare Chests, and any increased chance to contain Shrines, Strongboxes or Essences. None of the setups behind this list ask for them.'],
-    ['Search', '<span role="status">Click one to copy it.</span><br><button type="button" class="copy">"s ta" ndo</button> Abyss with the random modifier<br><button type="button" class="copy">"s ta" "o l"</button> Abyss for the Depths<br><button type="button" class="copy">ndo</button> Any tablet with the random modifier'],
+    ['Skip', '1 additional random Modifier and 1 additional Rogue Exile, because you pay for them and this farm does not need them. Effectiveness for each closed Pit, because your Abyss tree already gives it.'],
+    ['Search', '<span role="status">Click one to copy it.</span><br><button type="button" class="copy">"s ta" "o l"</button> Abyss with Depths<br><button type="button" class="copy">"s ta" "o l" "r of ra"</button> Abyss with Depths and Rare Monsters<br><button type="button" class="copy">"s ta" "r of ra" "r rar"</button> Abyss for Cleansed areas<br><button type="button" class="copy">"m ta" splinter</button> Delirium with splinters'],
     ['Craft', 'Orb of Transmutation, then Augmentation. Good ones get a Regal and Exalts. Use an Alchemy on the bad ones, because it rerolls everything. Three that are still bad make a new rare one at the Forgemaster\'s Bench.']
+  ]],
+
+  // Waystones for that farm: [name, when, intro, [[label, text]]]. The targets are Redviles'. The totals add up PoE2DB's bonus for each modifier.
+  // What is easy or bad for the Squire is worked out from Ruetoo's build: elemental crit damage, minions that never miss, Elemental Weakness as an aura.
+  maps: ['Waystone modifiers', 'T15', 'Every modifier that makes a map harder also adds a bonus. Look at two totals: 30% or more Monster Rarity first, then 25% or more monster Effectiveness.', [
+    ['Best six', 'Increased Monster Damage, more Monster Life, Extra Fire damage, Armoured, Enfeeble and Ignited Ground. Together that is 66% Monster Rarity and 47% Effectiveness.'],
+    ['Squire', 'Armoured, Evasive and Enfeeble barely matter to it. It deals elemental damage, it never misses, and the curse lands on you. Ignited Ground is free too if you are immune to ignite.'],
+    ['Skip', 'Reduced Extra Damage from Critical Hits, Monster Elemental Resistances and less effect of Curses, because they cut its damage. Reduced maximum Resistances and Break Armour, because they get you killed.'],
+    ['Cheap', 'Any T15 with six modifiers, 30% Monster Rarity and nothing from the skip list.'],
+    ['Eight', 'Redviles runs eight modifiers. Start with six and go up when the Squire stops dying. It takes 15 seconds to come back.']
   ]],
 
   // [group, [tips]]
@@ -262,12 +273,16 @@ const ENDGAME = {
   ],
 
   sources: [
+    ['Redviles: Abyss sheet, 30 maps a setup', 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml'],
+    ['Redviles: how to farm Abyss', 'https://www.youtube.com/watch?v=WFi_nNA63wE'],
+    ['Cscoleslaw: Abyss and Delirium sheet, 71 maps', 'https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q/edit'],
+    ['Cscoleslaw: Abyss and Delirium', 'https://www.youtube.com/watch?v=tbl85Tygfbs'],
+    ['Ruetoo: Squire Knight', 'https://www.youtube.com/watch?v=syL5cxlIqXc'],
     ['GGG 1.0.0 patch notes', 'https://pathofexile2.com/community/post/683'],
     ['cArn_: Atlas progression', 'https://www.youtube.com/watch?v=-0t1IxGOc60'],
     ['cArn_: how to stop dying', 'https://www.youtube.com/watch?v=rtsk5lHnR30'],
     ['Fubgun: Atlas and tree guide', 'https://www.youtube.com/watch?v=bWgTECplAQQ'],
     ['Exiles Base: 17 farms compared', 'https://exilesbase.com/blog/poe2-farming-strategies-1-0'],
-    ['Exiles Base: 200% Delirium with Abyss (Godrique)', 'https://exilesbase.com/blog/poe2-delirium-farm-1-0'],
     ['Exiles Base: every passive point', 'https://exilesbase.com/blog/poe2-all-passive-points'],
     ['Exiles Base: army and castles', 'https://exilesbase.com/blog/poe2-conquerors-army-and-castles'],
     ['AllThingsHow: Sevira', 'https://allthings.how/path-of-exile-2-sevira/'],
@@ -275,12 +290,11 @@ const ENDGAME = {
     ['Domistae: endgame guide', 'https://domistae.github.io/poe2-leveling/poe2_endgame_guide.html'],
     ['Maxroll: Atlas tips (Zizaran)', 'https://maxroll.gg/poe2/getting-started/atlas-tips-and-tricks'],
     ['Maxroll: Abyss chest farming (BawLoch)', 'https://maxroll.gg/poe2/currency/abyssal-chest-farming'],
-    ['Maxroll: Abyss in 200% Delirium (BawLoch)', 'https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy'],
     ['Maxroll: Delirium', 'https://maxroll.gg/poe2/resources/delirium'],
     ['Maxroll: castle rushing (BawLoch)', 'https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing'],
     ['Exiles Base: tablet crafting (BawLoch)', 'https://exilesbase.com/blog/poe2-tablet-farm-1-0'],
-    ['PoE2DB: Abyss tablet modifiers', 'https://poe2db.tw/us/Abyss_Tablet'],
-    ['Exiles Base: Abyss farm (Redviles, Fubgun)', 'https://exilesbase.com/blog/poe2-abyss-farm-1-0'],
+    ['PoE2DB: tablet modifiers', 'https://poe2db.tw/us/Tablet'],
+    ['PoE2DB: waystone modifiers', 'https://poe2db.tw/us/Waystones'],
     ['Maxroll: Atziri farming (Milkybk_)', 'https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming'],
     ['Maxroll: Ritual (aer0)', 'https://maxroll.gg/poe2/resources/ritual'],
     ['Maxroll: Trials of Ascendancy', 'https://maxroll.gg/poe2/getting-started/trials-of-ascendancy']
