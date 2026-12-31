@@ -34,8 +34,8 @@ It is plain HTML and JavaScript with no build step. Open `index.html` in a brows
 
 | File | What's in it |
 |---|---|
-| `endgame.js` | The text for the endgame pages, except page names and a few headings |
-| `index.html` | The campaign data, page names, layout and code |
+| `endgame.js` | The text for the endgame pages, except page names and a few headings and short lines |
+| `index.html` | The campaign data, page names, those headings and lines, layout and code |
 | `icons/` | Game icons, downloaded from [PoE2DB](https://poe2db.tw/). Write `{abyss} Abyss` in the endgame text to show `icons/abyss.webp` before the word. Mechanic headings, Masters and their options use the file that matches their name, so Mighty Prey uses `mighty-prey.webp` |
 
 - **Never rename or reuse a step id** (`a1`, `g1`, `n4`). Saved ticks are matched by id, so players would lose theirs.
